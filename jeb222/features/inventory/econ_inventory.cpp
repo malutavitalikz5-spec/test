@@ -1027,6 +1027,82 @@ namespace features::changer {
 		this->m_last_active_weapon_handle = 0;
 	}
 
+static void safe_call_mesh_group_mask( std::uintptr_t fn, std::uintptr_t scene_node, std::uint64_t mask )
+{
+	__try
+	{
+		memory::call<void>( fn, scene_node, mask );
+	}
+	__except ( EXCEPTION_EXECUTE_HANDLER )
+	{
+	}
+}
+
+static void safe_post_data_update( std::uintptr_t pawn )
+{
+	__try
+	{
+		memory::call_vfunc<void>( pawn, 10, 1 );
+	}
+	__except ( EXCEPTION_EXECUTE_HANDLER )
+	{
+	}
+}
+
+static void safe_set_bodygroup_first_person( std::uintptr_t fn, std::uintptr_t pawn )
+{
+	__try
+	{
+		memory::call<void>( fn, pawn, "first_or_third_person", 1u );
+	}
+	__except ( EXCEPTION_EXECUTE_HANDLER )
+	{
+	}
+}
+
+static void safe_update_subclass( std::uintptr_t fn, std::uintptr_t weapon )
+{
+	__try
+	{
+		memory::call<void>( fn, weapon );
+	}
+	__except ( EXCEPTION_EXECUTE_HANDLER )
+	{
+	}
+}
+
+static void safe_set_player_model( std::uintptr_t fn, std::uintptr_t weapon, const char* model_path )
+{
+	__try
+	{
+		memory::call<void>( fn, weapon, model_path );
+	}
+	__except ( EXCEPTION_EXECUTE_HANDLER )
+	{
+	}
+}
+
+static const char* safe_get_weapon_model_path( std::uintptr_t fn, std::uintptr_t item_view )
+{
+	const char* result = nullptr;
+	__try
+	{
+		result = memory::call<const char*>( fn, item_view );
+	}
+	__except ( EXCEPTION_EXECUTE_HANDLER )
+	{
+		return nullptr;
+	}
+	return result;
+}
+
+static bool safe_cstr_not_empty( const char* str )
+{
+	if ( !str )
+		return false;
+	return memory::safe_read<char>( reinterpret_cast<std::uintptr_t>( str ) ).value_or( 0 ) != 0;
+}
+
 	void inventory_changer::set_mesh_group( std::uintptr_t entity, std::uint64_t mask )
 	{
 		if ( !entity || !memory::is_valid_address( entity ) )
@@ -1038,11 +1114,11 @@ namespace features::changer {
 
 		if ( const auto fn = PATTERN( patterns::weapon_set_mesh_group_mask ) )
 		{
-			memory::call<void>( fn, scene_node, mask );
+			safe_call_mesh_group_mask( fn, scene_node, mask );
 		}
 		else if ( const auto fn = PATTERN( patterns::game_scene_node_set_mesh_group ) )
 		{
-			memory::call<void>( fn, scene_node, mask );
+			safe_call_mesh_group_mask( fn, scene_node, mask );
 		}
 	}
 
@@ -1161,9 +1237,9 @@ namespace features::changer {
 					}
 					else if ( const auto set_attr_legacy = PATTERN( patterns::econ_item_view_set_attribute ) )
 					{
-						memory::call<void>( set_attr_legacy, econ_gloves, "set item texture prefab", static_cast<float>( glove_entry->paint_kit ) );
-						memory::call<void>( set_attr_legacy, econ_gloves, "set item texture wear", glove_entry->wear );
-						memory::call<void>( set_attr_legacy, econ_gloves, "set item texture seed", static_cast<float>( glove_entry->seed ) );
+						safe_set_attribute_value_by_name( set_attr_legacy, econ_gloves, "set item texture prefab", static_cast<float>( glove_entry->paint_kit ) );
+						safe_set_attribute_value_by_name( set_attr_legacy, econ_gloves, "set item texture wear", glove_entry->wear );
+						safe_set_attribute_value_by_name( set_attr_legacy, econ_gloves, "set item texture seed", static_cast<float>( glove_entry->seed ) );
 					}
 				}
 
@@ -1178,11 +1254,11 @@ namespace features::changer {
 
 					(void)memory::safe_write<bool>( local.pawn + SCHEMA( "C_CSPlayerPawn", "m_bNeedToReApplyGloves"_hash ), true );
 
-					memory::call_vfunc<void>( local.pawn, 10, 1 );
+					safe_post_data_update( local.pawn );
 
 					if ( const auto set_bodygroup = PATTERN( patterns::set_bodygroup ) )
 					{
-						memory::call<void>( set_bodygroup, local.pawn, "first_or_third_person", 1u );
+						safe_set_bodygroup_first_person( set_bodygroup, local.pawn );
 					}
 
 					this->m_glove_update_frames--;
@@ -1274,24 +1350,24 @@ namespace features::changer {
 
 							if ( const auto update_subclass_fn = PATTERN( patterns::update_subclass ) )
 							{
-								memory::call<void>( update_subclass_fn, weapon );
+								safe_update_subclass( update_subclass_fn, weapon );
 							}
 
 							const char* model_path = nullptr;
 							if ( const auto get_model_fn = PATTERN( patterns::weapon_get_model_path ) )
 							{
-								model_path = memory::call<const char*>( get_model_fn, iv );
+								model_path = safe_get_weapon_model_path( get_model_fn, iv );
 							}
-							if ( ( !model_path || !*model_path ) && !knife_item->model_player.empty( ) )
+							if ( !safe_cstr_not_empty( model_path ) && !knife_item->model_player.empty( ) )
 							{
 								model_path = knife_item->model_player.c_str( );
 							}
 
-							if ( model_path && *model_path )
+							if ( safe_cstr_not_empty( model_path ) )
 							{
 								if ( const auto set_model_fn = PATTERN( patterns::set_player_model ) )
 								{
-									memory::call<void>( set_model_fn, weapon, model_path );
+									safe_set_player_model( set_model_fn, weapon, model_path );
 
 								}
 							}
