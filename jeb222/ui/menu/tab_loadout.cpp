@@ -642,10 +642,16 @@ namespace rendering {
 				if ( xui::text_input( "##seed_input", this->m_buf, 4, "0-1000" ) )
 				{
 					const auto it = skin_map( ).find( this->m_def );
-					if ( it != skin_map( ).end( ) )
+					if ( it != skin_map( ).end( ) && !this->m_buf.empty( ) )
 					{
-						const auto v = std::stoi( this->m_buf );
-						it->second.seed = std::clamp( v, 0, 1000 );
+						try
+						{
+							const auto v = std::stoi( this->m_buf );
+							it->second.seed = std::clamp( v, 0, 1000 );
+						}
+						catch ( ... )
+						{
+						}
 					}
 				}
 

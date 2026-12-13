@@ -92,7 +92,23 @@ namespace memory {
 				return T{};
 		}
 
-		return reinterpret_cast< T( __fastcall* )( args_t... ) >( address )( args... );
+		__try
+		{
+			if constexpr ( std::is_void_v<T> )
+			{
+				reinterpret_cast< T( __fastcall* )( args_t... ) >( address )( args... );
+				return;
+			}
+			else
+			{
+				return reinterpret_cast< T( __fastcall* )( args_t... ) >( address )( args... );
+			}
+		}
+		__except ( EXCEPTION_EXECUTE_HANDLER )
+		{
+			if constexpr ( !std::is_void_v<T> )
+				return T{};
+		}
 	}
 
 	template <typename T, typename... args_t>
@@ -118,8 +134,24 @@ namespace memory {
 		if ( !func || !*func )
 			return fail();
 
-		return reinterpret_cast< T( __fastcall* )( std::uintptr_t, args_t... ) >(
-			*func )( instance, args... );
+		__try
+		{
+			if constexpr ( std::is_void_v<T> )
+			{
+				reinterpret_cast< T( __fastcall* )( std::uintptr_t, args_t... ) >(
+					*func )( instance, args... );
+				return;
+			}
+			else
+			{
+				return reinterpret_cast< T( __fastcall* )( std::uintptr_t, args_t... ) >(
+					*func )( instance, args... );
+			}
+		}
+		__except ( EXCEPTION_EXECUTE_HANDLER )
+		{
+			return fail();
+		}
 	}
 
 	[[nodiscard]] std::uintptr_t get_vfunc( std::uintptr_t instance, std::size_t index );
