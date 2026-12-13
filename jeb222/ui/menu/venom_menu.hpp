@@ -59,6 +59,10 @@ namespace rendering::venom_menu {
         inline constexpr float k_nav_gap = 4.0f;
         inline constexpr float k_section_h = 30.0f;
         inline constexpr float k_user_card_h = 64.0f;
+        inline constexpr float k_content_inset = 22.0f;      // rail -> content box (left)
+        inline constexpr float k_content_right_inset = 22.0f; // content box -> window edge (right)
+        inline constexpr float k_page_top = 4.0f;             // body top inset used by every tab
+        inline constexpr float k_page_bottom = 10.0f;         // body bottom inset used by every tab
         inline constexpr float k_header_h = 46.0f;
         inline constexpr float k_footer_h = 34.0f;
 

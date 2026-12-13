@@ -4,6 +4,7 @@
 #include <game/windows_media.hpp>
 
 #include <ui/render_mgr.hpp>
+#include <ui/menu/venom_menu.hpp>
 
 namespace rendering {
 
@@ -71,11 +72,11 @@ namespace rendering {
 
 		const auto wx = this->m_body_x; // CHANGED: rail layout
 		const auto wy = this->m_y;
-		const auto content_x = wx + 14.0f;
-		const auto body_y = this->m_body_y + 4.0f;
-		const auto content_w = this->m_body_w - 28.0f; // CHANGED: rail layout
+		const auto content_x = wx + venom_menu::k_content_pad;
+		const auto body_y = this->m_body_y + venom_menu::k_page_top;
+		const auto content_w = this->m_body_w - venom_menu::k_content_pad * 2.0f; // CHANGED: rail layout
 		const auto col_w = ( content_w - tokens::gap ) * 0.5f;
-		const auto col_h = this->m_body_h - 14.0f;
+		const auto col_h = this->m_body_h - venom_menu::k_page_top - venom_menu::k_page_bottom;
 		const auto right_x = content_x + col_w + tokens::gap;
 
 		const auto subtab = this->m_subtab;

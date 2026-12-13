@@ -6,6 +6,7 @@
 #include <ui/menu/skin_assets_manager.hpp>
 
 #include <ui/render_mgr.hpp>
+#include <ui/menu/venom_menu.hpp>
 
 namespace rendering {
 
@@ -3142,7 +3143,7 @@ namespace rendering {
 		constexpr float grid_y0 = 42.0f;
 		constexpr float row_pitch = 74.0f;
 		constexpr float card_h = 64.0f;
-		const float loadout_offset_x = std::max( 0.0f, ( this->m_body_w - 477.0f ) * 0.5f );
+		const float loadout_offset_x = venom_menu::k_content_pad;
 		constexpr float left_card_x = 25.0f;
 		constexpr float left_card_w = 66.0f;
 

@@ -5,6 +5,7 @@
 #include <game/steam.hpp>
 
 #include <ui/render_mgr.hpp>
+#include <ui/menu/venom_menu.hpp>
 
 namespace rendering {
 
@@ -148,8 +149,8 @@ namespace rendering {
 		// Keep it inside the module workspace instead of restoring the old
 		// vertical icon rail.
 		const auto row_y = this->m_y;
-		const auto strip_x = this->m_body_x + 14.0f;
-		const auto strip_y = row_y + 4.0f;
+		const auto strip_x = this->m_body_x + venom_menu::k_content_pad;
+		const auto strip_y = row_y + venom_menu::k_page_top;
 		static constexpr const char* actor_tabs[ ]{ "Enemies", "Allies", "Local" };
 		for ( int i = 0; i < 3; ++i )
 		{
@@ -176,9 +177,9 @@ namespace rendering {
         const auto gear_btn = xui::rect{ this->m_x + 22.0f, this->m_y + this->m_h - 49.0f, 28.0f, 27.0f };
 
 		const auto card_w = 252.0f;
-		const auto card_x = ( this->m_body_x + this->m_body_w ) - card_w - 14.0f; // CHANGED: rail layout
+		const auto card_x = ( this->m_body_x + this->m_body_w ) - card_w - venom_menu::k_content_pad; // CHANGED: rail layout
 		const auto card_y = content_top;
-		const auto card_h = std::max( 120.0f, ( this->m_body_y + this->m_body_h - 10.0f ) - content_top );
+		const auto card_h = std::max( 120.0f, ( this->m_body_y + this->m_body_h - venom_menu::k_page_bottom ) - content_top );
 
 		dl.rect_filled_blurred( card_x, card_y, card_w, card_h, xdraw::corner_radius{ 14.0f } );
 		dl.rect_filled( card_x, card_y, card_w, card_h, tokens::col_card, xdraw::corner_radius{ 14.0f } );

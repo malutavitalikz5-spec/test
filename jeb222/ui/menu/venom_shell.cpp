@@ -711,8 +711,8 @@ namespace rendering {
                         const auto wh = this->m_h;
 
                         const float rail_w = venom_menu::k_rail_w;
-                        const float content_x = wx + rail_w + 22.0f;
-                        const float content_w = ww - ( content_x - wx ) - 20.0f;
+                        const float content_x = wx + rail_w + venom_menu::k_content_inset;
+                        const float content_w = ww - ( content_x - wx ) - venom_menu::k_content_right_inset;
                         const float title_y = wy + 20.0f;
                         const float body_y = title_y + 52.0f;
                         const float footer_y = wy + wh - venom_menu::k_footer_h;
@@ -725,7 +725,7 @@ namespace rendering {
                         // Drag by the title row or the brand block, never by the search field.
                         auto& drag_input = xui::ctx( ).input;
                         static bool venom_dragging{ false };
-                        const xui::rect drag_area{ wx + rail_w + 22.0f, title_y - 8.0f, std::max( 0.0f, search_x - ( wx + rail_w + 22.0f ) ), 44.0f };
+                        const xui::rect drag_area{ wx + rail_w + venom_menu::k_content_inset, title_y - 8.0f, std::max( 0.0f, search_x - ( wx + rail_w + venom_menu::k_content_inset ) ), 44.0f };
                         const xui::rect brand_area{ wx, wy, rail_w, venom_menu::k_brand_h + 24.0f };
                         if ( drag_input.mouse_released )
                                 venom_dragging = false;

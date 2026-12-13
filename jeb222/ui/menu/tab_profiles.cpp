@@ -5,6 +5,7 @@
 #include <game/hooks.hpp>
 
 #include <ui/render_mgr.hpp>
+#include <ui/menu/venom_menu.hpp>
 
 namespace rendering {
 
@@ -247,9 +248,9 @@ namespace rendering {
 		const auto& s = xui::ctx( ).style;
 		const auto& input = xui::ctx( ).input;
 
-		xui::layout::set_cursor( this->m_body_x - this->m_x + 14.0f, this->m_body_y - this->m_y + 4.0f );
+		xui::layout::set_cursor( this->m_body_x - this->m_x + venom_menu::k_content_pad, this->m_body_y - this->m_y + venom_menu::k_page_top );
 
-		if ( !xui::begin_child( "##cfg_panel", this->m_body_w - 28.0f, this->m_body_h - 14.0f, false ) )
+		if ( !xui::begin_child( "##cfg_panel", this->m_body_w - venom_menu::k_content_pad * 2.0f, this->m_body_h - venom_menu::k_page_top - venom_menu::k_page_bottom, false ) )
 		{
 			return;
 		}
