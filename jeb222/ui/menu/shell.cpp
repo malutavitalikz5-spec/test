@@ -1316,7 +1316,7 @@ namespace rendering {
 			this->m_body_h = content_h;
 
 			float bx = wx, by = wy, bw = ww, bh = wh;
-			if ( !xui::begin_window( "##archive_menu", bx, by, bw, bh, false, 700.0f, 460.0f, mr, false ) ) return;
+			if ( !xui::begin_window( "##archive_menu", bx, by, bw, bh, false, 880.0f, 540.0f, mr, false ) ) return;
 			auto& dl = xui::draw::current( );
 			const auto& input = xui::ctx( ).input;
 
@@ -1324,6 +1324,17 @@ namespace rendering {
 
 			// Header: restrained wordmark and compact search field.
 			dl.rect_filled( wx + 1.0f, wy + 1.0f, ww - 2.0f, header_h, xdraw::color{ 16, 20, 17, 255 }, xdraw::corner_radius{ 18.0f, 18.0f, 8.0f, 8.0f } );
+			// VENOM logo plate: acid block with dark V glyph.
+			dl.rect_filled( wx + 16.0f, wy + 11.0f, 30.0f, 30.0f, tokens::col_accent, xdraw::corner_radius{ 9.0f } );
+			dl.line( wx + 25.0f, wy + 20.0f, wx + 31.0f, wy + 33.0f, tokens::col_dark, 3.4f );
+			dl.line( wx + 31.0f, wy + 33.0f, wx + 37.0f, wy + 20.0f, tokens::col_dark, 3.4f );
+			xdraw::push_font( rendering::g_fonts.gui_font_bold[ rendering::fonts::size::big ] );
+			dl.text( wx + 56.0f, wy + 12.0f, "VENOM", tokens::col_text );
+			xdraw::pop_font( );
+			xdraw::push_font( rendering::g_fonts.gui_font[ rendering::fonts::size::petite ] );
+			dl.text( wx + 57.0f, wy + 35.0f, "DARK INDUSTRIAL", tokens::col_text_dim );
+			dl.text( ww - 122.0f, wy + 21.0f, "BUILD 2.0", tokens::col_text_dim );
+			xdraw::pop_font( );
 			dl.line( wx + 14.0f, wy + header_h, wx + ww - 14.0f, wy + header_h, xdraw::color{ 41, 53, 42, 255 }, 1.0f );
             // Keep the header clean; the ESTRA wordmark is intentionally hidden.
 
@@ -1339,6 +1350,9 @@ namespace rendering {
             static ULONGLONG pending_open_since = 0;
             static constexpr const char* group_names[] = { "AIMBOT", "VISUALS", "MISC", "SKINS" };
             static constexpr int group_count = static_cast<int>(std::size(group_names));
+			// VENOM solid sidebar panel.
+			dl.rect_filled( rail_x - 4.0f, rail_y - 8.0f, rail_w + 8.0f, rail_h + 16.0f, xdraw::color{ 16, 20, 17, 255 }, xdraw::corner_radius{ 16.0f } );
+			dl.rect( rail_x - 4.0f, rail_y - 8.0f, rail_w + 8.0f, rail_h + 16.0f, xdraw::color{ 41, 53, 42, 255 }, xdraw::corner_radius{ 16.0f }, 1.0f );
             float nav_y = rail_y + 10.0f;
             constexpr float group_h = 36.0f;
             constexpr float group_gap = 3.0f;
@@ -1408,11 +1422,13 @@ namespace rendering {
 				const bool expanded = open_group == g;
 				const auto group_anim = xui::anim::lerp(xui::fnv1a("archive_group") + g, expanded ? 1.0f : 0.0f, expanded ? 7.0f : 22.0f, 0.0f);
 				if (group_anim > 0.01f)
-					dl.rect_filled(group_hit.x, group_hit.y, group_hit.w, group_hit.h,
-						xdraw::color{ 27, 36, 28, static_cast<std::uint8_t>((group_hovered ? 235.0f : 170.0f) * group_anim) }, xdraw::corner_radius{ 10.0f });
+						{
+							dl.rect_filled(group_hit.x, group_hit.y, group_hit.w, group_hit.h, xdraw::color{ 27, 36, 28, static_cast<std::uint8_t>((group_hovered ? 235.0f : 170.0f) * group_anim) }, xdraw::corner_radius{ 12.0f });
+							if (expanded) dl.rect_filled(group_hit.x + 2.0f, group_hit.y + 6.0f, 3.0f, group_h - 12.0f, tokens::col_accent, xdraw::corner_radius{ 1.5f });
+						}
 
 				xdraw::push_font(rendering::g_fonts.gui_font[rendering::fonts::size::petite]);
-				dl.text(group_hit.x + 11.0f, group_hit.y + 8.0f, group_names[g],
+				dl.text(group_hit.x + 20.0f, group_hit.y + 8.0f, group_names[g],
 					(group_hovered || expanded) ? tokens::col_text : tokens::col_text_dim);
 				xdraw::pop_font();
 
@@ -1442,9 +1458,10 @@ namespace rendering {
 						const auto child_anim = xui::anim::lerp(xui::fnv1a("archive_subnav") + i, (active || hovered) ? 1.0f : 0.0f, 12.0f, active ? 1.0f : 0.0f);
 						if (child_anim > 0.01f && hit.h > 1.0f)
 							dl.rect_filled(hit.x, hit.y, hit.w, hit.h,
-								xdraw::color{ 181, 255, 50, static_cast<std::uint8_t>((active ? 46.0f : 18.0f) * child_anim * group_anim) }, xdraw::corner_radius{ 10.0f });
+								xdraw::color{ 181, 255, 50, static_cast<std::uint8_t>((active ? 52.0f : 22.0f) * child_anim * group_anim) }, xdraw::corner_radius{ 16.0f });
 						xdraw::push_font(rendering::g_fonts.gui_font[rendering::fonts::size::petite]);
-						dl.text(hit.x + 12.0f, hit.y + 6.0f, item.label, (active || hovered) ? tokens::col_text : tokens::col_text_dim);
+						dl.text(hit.x + 18.0f, hit.y + 6.0f, item.label, (active || hovered) ? tokens::col_text : tokens::col_text_dim);
+								if (active) dl.circle_filled(hit.x + hit.w - 14.0f, hit.y + hit.h * 0.5f, 3.0f, tokens::col_accent, 12);
 						xdraw::pop_font();
 						if (hovered && input.mouse_clicked)
 						{
@@ -1468,8 +1485,14 @@ namespace rendering {
             // Config text shortcut above the footer divider; retain one gear button.
             const float utility_y = rail_y + rail_h - 39.0f;
             const xui::rect config_hit{ rail_x + 12.0f, utility_y - 34.0f, rail_w - 24.0f, 24.0f };
-            const bool config_hover = input.in_rect( config_hit ) && !xui::ctx( ).overlay_blocking( );
-            dl.text( config_hit.x + 2.0f, config_hit.y + 5.0f, "CONFIG", config_hover ? tokens::col_text : tokens::col_text_dim );
+            const bool config_hover = input.in_rect( config_hit ) && !xui::ctx( ).overlay_blocking( );			if ( config_hover )
+				dl.rect_filled( config_hit.x, config_hit.y, config_hit.w, config_hit.h, xdraw::color{ 27, 36, 28, 255 }, xdraw::corner_radius{ 10.0f } );
+			dl.circle_filled( config_hit.x + 13.0f, config_hit.y + 12.0f, 9.0f, xdraw::color{ 27, 36, 28, 255 }, 20 );
+			xdraw::push_font( rendering::g_fonts.gui_font_bold[ rendering::fonts::size::petite ] );
+			dl.text( config_hit.x + 10.0f, config_hit.y + 6.0f, "V", tokens::col_accent );
+			xdraw::pop_font( );
+			dl.text( config_hit.x + 28.0f, config_hit.y + 5.0f, "VENOM USER", config_hover ? tokens::col_text : tokens::col_text_dim );
+			dl.circle_filled( config_hit.x + config_hit.w - 10.0f, config_hit.y + 12.0f, 3.0f, tokens::col_accent, 12 );
             if ( config_hover && input.mouse_clicked ) { this->m_dashboard = false; this->m_tab = 4; this->m_subtab = 0; this->close_search( ); }
             dl.line( rail_x + 12.0f, utility_y - 5.0f, rail_x + rail_w - 12.0f, utility_y - 5.0f, xdraw::color{ 41, 53, 42, 255 }, 1.0f );
             const xui::rect settings_hit{ rail_x + 12.0f, utility_y + 1.0f, 28.0f, 27.0f };
@@ -1521,6 +1544,7 @@ namespace rendering {
 				dl.text( content_x + 4.0f, content_y + 1.0f, page_title, tokens::col_text );
 				xdraw::pop_font( );
 				dl.line( content_x + 4.0f, content_y + 34.0f, content_x + content_w - 4.0f, content_y + 34.0f, xdraw::color{ 41, 53, 42, 255 }, 1.0f );
+					dl.rect_filled( content_x + 4.0f, content_y + 33.0f, 38.0f, 3.0f, tokens::col_accent, xdraw::corner_radius{ 1.5f } );
 
 				const auto old_x = this->m_x, old_y = this->m_y, old_w = this->m_w, old_h = this->m_h;
 				this->m_x = content_x; this->m_y = content_y; this->m_w = content_w; this->m_h = content_h;
@@ -1753,13 +1777,13 @@ namespace rendering {
 
 		auto& style = xui::ctx( ).style;
 		style.accent = tokens::col_accent;
-		style.rounding = 14.0f;
+		style.rounding = 16.0f;
 		style.window_bg = xdraw::color{ 9, 11, 10, 248 };
 		style.child_bg = xdraw::color{ 21, 27, 22, 240 };
 		style.child_border = xdraw::color{ 41, 53, 42, 255 };
 		style.border_thickness = 1.0f;
 		style.item_spacing_x = 12.0f;
-		style.item_spacing_y = 11.0f;
+		style.item_spacing_y = 13.0f;
 		style.window_bottom_reserve = 0.0f;
 		style.checkbox_size = 19.0f;
 		style.checkbox_rounding = 6.0f;
@@ -1767,14 +1791,14 @@ namespace rendering {
 		style.checkbox_border = xdraw::color{ 41, 53, 42, 255 };
 		style.checkbox_mark = tokens::col_accent;
 		style.checkbox_mark_icon = xdraw::color{ 9, 11, 10, 255 };
-		style.slider_h = 6.0f;
+		style.slider_h = 8.0f;
 		style.slider_track = xdraw::color{ 27, 36, 28, 245 };
 		style.slider_fill = tokens::col_accent;
 		style.button_bg = xdraw::color{ 27, 36, 28, 245 };
 		style.button_border = xdraw::color{ 41, 53, 42, 255 };
 		style.button_hovered = xdraw::color{ 139, 234, 36, 255 }; // #8BEA24
 		style.button_active = tokens::col_accent;
-		style.button_rounding = 10.0f;
+		style.button_rounding = 12.0f;
 		style.keybind_bg = style.button_bg;
 		style.keybind_border = style.button_border;
 		style.keybind_waiting = tokens::col_accent;
@@ -1810,8 +1834,8 @@ namespace rendering {
 		style.text_input_h = 28.0f;
 		style.text_input_rounding = 9.0f;
 		style.slider_rounding = 3.0f;
-		style.window_pad_x = 14.0f;
-		style.window_pad_y = 14.0f;
+		style.window_pad_x = 18.0f;
+		style.window_pad_y = 16.0f;
 		style.frame_pad_x = 10.0f;
 		style.frame_pad_y = 6.0f;
 		style.window_border = xdraw::color{ 41, 53, 42, 255 };

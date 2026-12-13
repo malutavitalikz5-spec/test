@@ -1904,6 +1904,8 @@ namespace xui {
 		if ( s.child_border.a > 0 )
 		{
 			dl.rect( abs.x, abs.y, abs.w, abs.h, s.child_border, xdraw::corner_radius{ r }, 1.0f );
+			if ( s.child_bg.a > 0 )
+				dl.rect_filled( abs.x + 14.0f, abs.y + 1.0f, 30.0f, 3.0f, s.accent, xdraw::corner_radius{ 1.5f } );
 		}
 
 		dl.push_clip( abs.x, abs.y, abs.w, abs.h );
@@ -2086,7 +2088,7 @@ namespace xui {
 		const auto& s = c.style;
 		const auto& input = c.input;
 
-		constexpr auto check_sz{ 16.0f };
+		constexpr auto check_sz{ 20.0f };
 		constexpr auto gap_between{ 8.0f };
 		constexpr auto dot_area_w{ 16.0f };
 		const auto dot_area_h = win->last_item.h;
@@ -2251,6 +2253,12 @@ namespace xui {
 		auto& dl = draw::current( );
 		dl.rect_filled( abs.x, abs.y, abs.w, abs.h, bg, xdraw::corner_radius{ r } );
 		dl.rect( abs.x, abs.y, abs.w, abs.h, border, xdraw::corner_radius{ r } );
+				if ( hover_anim > 0.02f )
+				{
+						auto bar = s.accent;
+						bar.a = static_cast< std::uint8_t >( 255 * hover_anim );
+						dl.rect_filled( abs.x + 3.0f, abs.y + 4.0f, 3.0f, abs.h - 8.0f, bar, xdraw::corner_radius{ 1.5f } );
+				}
 
 		if ( !display.empty( ) )
 		{
@@ -2277,35 +2285,43 @@ namespace xui {
 			const style& st,
 			float alpha_mult = 1.0f )
 		{
-			constexpr auto box_sz{ 19.0f };
-			const auto box_y = y + ( size - box_sz ) * 0.5f;
-			const auto r = 4.0f;
+			if ( size < 18.0f )
+			{
+				// Combo popup mini-marker: compact square check.
+				const auto box_y = y + ( size - 12.0f ) * 0.5f;
+				const auto bg_col = lerp( xdraw::color{ 27, 36, 28, static_cast< std::uint8_t >( 220 * alpha_mult ) }, st.accent, t );
+				dl.rect_filled( x, box_y, 12.0f, 12.0f, bg_col, xdraw::corner_radius{ 3.5f } );
+				if ( t > 0.05f )
+				{
+					const auto ccx = x + 6.0f;
+					const auto ccy = box_y + 6.0f;
+					const auto check_col = xdraw::color{ 9, 11, 10, static_cast< std::uint8_t >( 255 * t * alpha_mult ) };
+					dl.line( ccx - 3.0f, ccy, ccx - 1.0f, ccy + 2.2f, check_col, 1.6f );
+					dl.line( ccx - 1.0f, ccy + 2.2f, ccx + 3.2f, ccy - 2.2f, check_col, 1.6f );
+				}
+				return;
+			}
 
-			const auto bg_off = xdraw::color{ 27, 36, 28, static_cast< std::uint8_t >( 220 * alpha_mult ) };
-			const auto bg_on = st.accent;
-			const auto border_off = xdraw::color{ 41, 53, 42, static_cast< std::uint8_t >( 200 * alpha_mult ) };
-			const auto border_on = st.accent;
-
-			const auto bg_col = lerp( bg_off, bg_on, t );
-			const auto border_col = lerp( border_off, border_on, t );
-
-			dl.rect_filled( x, box_y, box_sz, box_sz, bg_col, xdraw::corner_radius{ r } );
+			// VENOM pill toggle switch for setting rows.
+			constexpr auto tw{ 36.0f };
+			constexpr auto th{ 19.0f };
+			const auto tx0 = x + size - tw;
+			const auto ty0 = y + ( size - th ) * 0.5f;
+			const auto a8 = static_cast< std::uint8_t >( 255 * alpha_mult );
+			auto acc = st.accent;
+			acc.a = a8;
+			const auto bg_col = lerp( xdraw::color{ 27, 36, 28, static_cast< std::uint8_t >( 235 * alpha_mult ) }, acc, t );
+			const auto border_col = lerp( xdraw::color{ 41, 53, 42, static_cast< std::uint8_t >( 220 * alpha_mult ) }, acc, t );
+			dl.rect_filled( tx0, ty0, tw, th, bg_col, xdraw::corner_radius{ th * 0.5f } );
 			if ( t < 0.99f )
-			{
-				dl.rect( x, box_y, box_sz, box_sz, border_col, xdraw::corner_radius{ r }, 1.0f );
-			}
-
-			if ( t > 0.05f )
-			{
-				const auto cx = x + box_sz * 0.5f;
-				const auto cy = box_y + box_sz * 0.5f;
-				auto check_col = xdraw::color{ 9, 11, 10, static_cast< std::uint8_t >( 255 * t * alpha_mult ) };
-				dl.line( cx - 4.0f, cy, cx - 1.0f, cy + 3.0f, check_col, 1.8f );
-				dl.line( cx - 1.0f, cy + 3.0f, cx + 4.5f, cy - 3.0f, check_col, 1.8f );
-			}
+				dl.rect( tx0, ty0, tw, th, border_col, xdraw::corner_radius{ th * 0.5f }, 1.0f );
+			constexpr auto knob_r{ 7.0f };
+			const auto knob_cx = tx0 + 2.0f + knob_r + t * ( tw - 4.0f - 2.0f * knob_r );
+			const auto knob_col = lerp( xdraw::color{ 132, 145, 132, a8 }, xdraw::color{ 9, 11, 10, a8 }, t );
+			dl.circle_filled( knob_cx, ty0 + th * 0.5f, knob_r, knob_col, 20 );
 		}
 
-		void draw_minimal_slider(
+void draw_minimal_slider(
 			xdraw::draw_list& dl,
 			float track_x,
 			float track_y,
@@ -2334,8 +2350,9 @@ namespace xui {
 
 			}
 
-			// Thumb pill + glow
-			dl.rect_filled( thumb_x, thumb_y, thumb_w, thumb_h, st.accent, xdraw::corner_radius{ thumb_w * 0.5f } );
+			// VENOM round knob with dark core.
+			dl.circle_filled( thumb_cx, track_y + track_h * 0.5f, 6.5f, st.accent, 20 );
+			dl.circle_filled( thumb_cx, track_y + track_h * 0.5f, 2.6f, xdraw::color{ 9, 11, 10, 255 }, 12 );
 			// Check if slider is visible within active clipping bounds before drawing any glow
 			bool is_visible = ( st.accent.a > 0 );
 			if ( is_visible && !dl.clip_stack.empty( ) )
@@ -3053,7 +3070,7 @@ namespace xui {
 		const auto [avail_w, avail_h] = layout::avail( );
 		const auto full_w = avail_w > 60.0f ? avail_w : 180.0f;
 		constexpr auto check_sz{ 16.0f };
-		constexpr auto row_h{ 22.0f };
+		constexpr auto row_h{ 26.0f };
 		const auto abs = layout::item( full_w, row_h );
 		const auto extended = rect{ abs.x, abs.y, full_w, row_h };
 
