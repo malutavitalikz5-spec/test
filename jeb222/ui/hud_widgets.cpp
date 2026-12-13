@@ -369,7 +369,7 @@ namespace rendering {
 
 		const auto grid_line_col = xdraw::color{ 255, 255, 255, static_cast< std::uint8_t >( 32.0f * s_grid_anim ) };
 		const auto axis_line_col = xdraw::color{ 255, 255, 255, static_cast< std::uint8_t >( 75.0f * s_grid_anim ) };
-		const auto snap_line_col = xdraw::color{ 255, 255, 255, static_cast< std::uint8_t >( 220.0f * s_grid_anim ) };
+		const auto snap_line_col = hud_accent( ).alpha( static_cast< std::uint8_t >( 220.0f * s_grid_anim ) );
 
 		for ( float gx = std::fmod( center_x, step ); gx < static_cast< float >( vp_w ); gx += step )
 		{
@@ -456,18 +456,15 @@ namespace rendering {
 
 		auto& pos = settings::g_misc.m_hud_positions;
 		const float scale = ( pos.watermark_scale.value >= 0.5f && pos.watermark_scale.value <= 3.0f ) ? pos.watermark_scale.value : 1.0f;
-		const auto h = std::round( 29.4f * scale );
+		const auto h = std::round( 32.0f * scale );
 		const auto wm_h = h;
 		const auto margin = 10.0f;
-		const auto r = std::round( 10.0f * scale );
+		const auto r = std::round( 9.0f * scale );
 		const auto wm_r = r;
-		const auto inner_r = std::round( 6.0f * scale );
-		const auto inner_pad = std::round( 2.0f * scale );
-		const auto text_pad_x = std::round( 8.0f * scale );
-		const auto text_nudge = 0.5f;
-		const auto section_spacing = std::round( 2.0f * scale );
-		const auto logo_icon_size = std::round( 14.0f * scale );
-		const auto logo_icon_pad = std::round( 7.0f * scale );
+		const auto pad_x = std::round( 10.0f * scale );
+		const auto chip_size = std::round( 20.0f * scale );
+		const auto chip_r = std::round( 6.0f * scale );
+		const auto seg_gap = std::round( 8.0f * scale );
 
 		auto* font_med = rendering::g_fonts.get_inter_bold( std::round( 15.0f * scale ) );
 		xdraw::push_font( font_med );
@@ -563,16 +560,14 @@ namespace rendering {
 		{
 			smoothed_velocity = 0.0f;
 		}
+		const bool show_velocity_seg = wm.show_velocity.value && has_velocity;
 
-		static auto logo_w = 0, logo_h = 0;
-		static const auto logo = xdraw::load_svg( R"(<svg width="16" height="13" viewBox="4.01 4.01 16.03 12.96" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.76413 4.00826L6.16664 4.59681L6.52831 5.23245L6.88707 5.86808L7.24875 6.50372L7.6075 7.13936L7.96918 7.77499L8.32794 8.41063L8.73336 9.04627L9.09212 9.6819L9.45379 10.3175L9.81255 10.9532L10.1713 11.5888L10.533 12.2244L10.7576 12.8601L10.8917 13.4957V14.1314L10.8013 14.767L10.5767 15.4026L10.218 16.0383L9.63172 16.6739L9.04837 16.9917L8.68669 16.3561L8.32794 15.7204L7.96918 15.0848L7.6075 14.4492L7.24875 13.8135L6.88707 13.1779L6.48164 12.5423L6.12289 11.9066L5.76413 11.271L5.40245 10.6354L5.0437 9.99972L4.68202 9.36408L4.32326 8.72845L4.14243 8.09281L4.00826 7.45717V6.82154L4.14243 6.1859L4.36701 5.55026L4.77244 4.91463L5.3587 4.32607L5.76413 4.00826Z" fill="#FFFFFF"/><path d="M11.9101 4.00827L12.2688 4.59682L12.6305 5.23246L12.9893 5.8681L13.3947 6.50373L13.7535 7.13937L14.1151 7.77501L14.4739 8.41064L14.8356 9.04628L15.1943 9.68192L15.5531 10.3176L15.9148 10.9532L16.2735 11.5888L16.6352 12.2245L16.8598 12.8601L16.9939 13.4957V14.1314L16.9035 14.767L16.6789 15.4026L16.3202 16.0383L15.7806 16.6268L15.1506 16.9917L14.7889 16.3561L14.4301 15.7205L14.0685 15.0848L13.7097 14.4492L13.3509 13.8136L12.9893 13.1779L12.6305 12.5423L12.2688 11.9066L11.9101 11.271L11.5047 10.6354L11.1459 9.99974L10.7842 9.3641L10.4255 8.72846L10.2446 8.09283L10.1105 7.45719L10.1542 6.82155L10.2446 6.18592L10.4692 5.55028L10.8746 4.91464L11.4609 4.32609L11.9101 4.00827Z" fill="#FFFFFF"/><path d="M18.0943 4.00827L18.3232 4.33556L18.5522 4.7083L18.7365 5.08104L18.9654 5.45681L19.1468 5.82955L19.3787 6.20533L19.6076 6.57807L19.7889 6.95081L19.8811 7.32658L20.0208 7.69932L20.0654 8.07509V8.44784V8.82058L20.0208 9.19635L19.8811 9.56909L19.7889 9.94486L19.6076 10.3176L19.3787 10.6934L19.0576 11.0661L18.6889 11.3934L18.3232 11.6752L18.0467 11.4389L17.8654 11.0661L17.6335 10.6934L17.4046 10.3176L17.2232 9.94486L16.9913 9.56909L16.7624 9.19635L16.581 8.82058L16.4413 8.44784L16.3491 8.07509L16.3045 7.69932L16.2599 7.32658L16.3045 6.95081L16.3491 6.57807L16.4413 6.20533L16.5335 5.82955L16.7178 5.45681L16.9467 5.08104L17.2678 4.7083L17.5889 4.38101L17.9546 4.09918L18.0943 4.00827Z" fill="#FFFFFF"/></svg>)", 3.0f, &logo_w, &logo_h );
 
 		const auto lavender_accent = rendering::hud_accent( );
-		const auto lavender_logo   = rendering::hud_accent_scaled( 0.824f, 0.845f, 1.0f );
-		const auto lavender_dim    = xdraw::color{ 160, 165, 181, 255 };
-		const auto white_text      = xdraw::color{ 255, 255, 255, 255 };
-		const auto dark_bg         = xdraw::color{ 15, 16, 20, 160 };
-		const auto border_col      = rendering::hud_accent( ).alpha( 45 );
+		const auto dim_text        = xdraw::color{ 132, 145, 132, 255 };
+		const auto white_text      = xdraw::color{ 240, 245, 237, 255 };
+		const auto dark_bg         = xdraw::color{ 21, 27, 22, 200 };
+		const auto border_col      = xdraw::color{ 41, 53, 42, 255 };
 
 		std::string user_name = "user";
 		if ( local.controller && systems::g_entities.exists( local.controller ) )
@@ -592,7 +587,7 @@ namespace rendering {
 		if ( !steam_id )
 			steam_id = steam::user::get_steam_id( );
 
-		constexpr auto avatar_size = 22.0f;
+		const auto avatar_size = std::round( 22.0f * scale );
 
 		const auto [user_tw, user_th] = xdraw::measure_text( user_name.c_str( ) );
 		const auto [fps_vw,  fps_vh]  = xdraw::measure_text( fps_val );
@@ -600,13 +595,21 @@ namespace rendering {
 		const auto [ping_vw, ping_vh] = xdraw::measure_text( ping_val );
 		const auto [ping_uw, ping_uh] = xdraw::measure_text( " ms" );
 		const auto [dot_tw,  dot_th]  = xdraw::measure_text( " · " );
+		const auto [brand_tw, brand_th] = xdraw::measure_text( "VENOM" );
+		const auto [vel_uw, vel_uh] = show_velocity_seg ? xdraw::measure_text( " u/s" ) : std::pair{ 0.0f, 0.0f };
 
-		float total_content_w = 10.0f + 16.0f + 6.0f + dot_tw + 6.0f + avatar_size + 8.0f + user_tw + dot_tw + fps_vw + fps_uw + dot_tw + ping_vw + ping_uw + 12.0f;
+		float total_content_w = pad_x + chip_size + seg_gap + brand_tw + dot_tw + avatar_size + seg_gap + user_tw + dot_tw + fps_vw + fps_uw + dot_tw + ping_vw + ping_uw + 12.0f * scale;
 
 		if ( has_map )
 		{
 			const auto [map_tw, map_th] = xdraw::measure_text( s_map_name.c_str( ) );
 			total_content_w += dot_tw + map_tw;
+		}
+
+		if ( show_velocity_seg )
+		{
+			const auto [vel_vw, vel_vh] = xdraw::measure_text( vel_val );
+			total_content_w += dot_tw + vel_vw + vel_uw;
 		}
 
 		if ( has_tick )
@@ -648,19 +651,22 @@ namespace rendering {
 		draw_list.rect_filled_blurred( x, y, w, wm_h, xdraw::corner_radius{ wm_r } );
 		draw_list.rect_filled( x, y, w, wm_h, dark_bg, xdraw::corner_radius{ wm_r } );
 		draw_list.rect( x, y, w, wm_h, border_col, xdraw::corner_radius{ wm_r }, 1.0f );
-		xdraw::get_glow( ).rect( x, y, w, wm_h, border_col.alpha( 75 ), xdraw::corner_radius{ wm_r }, 1.5f );
+		xdraw::get_glow( ).rect( x, y, w, wm_h, lavender_accent.alpha( 55 ), xdraw::corner_radius{ wm_r }, 1.5f );
+		draw_list.line( x + wm_r, y + 1.0f, x + w - wm_r, y + 1.0f, lavender_accent.alpha( 120 ), 1.0f );
 
-		auto cx = x + 10.0f;
+		auto cx = x + pad_x;
 
-		if ( logo )
-		{
-			const auto ly = y + ( wm_h - 13.0f ) * 0.5f;
-			draw_list.image( cx, ly, 16.0f, 13.0f, logo.Get( ), lavender_logo );
-			xdraw::get_glow( ).image( cx, ly, 16.0f, 13.0f, logo.Get( ), lavender_logo.alpha( 180 ) );
-		}
-		cx += 16.0f + 6.0f;
+		const auto chip_y = y + ( wm_h - chip_size ) * 0.5f;
+		draw_list.rect_filled( cx, chip_y, chip_size, chip_size, lavender_accent.alpha( 45 ), xdraw::corner_radius{ chip_r } );
+		draw_list.rect( cx, chip_y, chip_size, chip_size, lavender_accent, xdraw::corner_radius{ chip_r }, 1.0f );
+		const auto [chip_tw, chip_th] = xdraw::measure_text( "V" );
+		draw_list.text( cx + ( chip_size - chip_tw ) * 0.5f, chip_y + ( chip_size - chip_th ) * 0.5f, "V", lavender_accent );
+		cx += chip_size + seg_gap;
 
-		draw_list.text( cx, y + ( wm_h - dot_th ) * 0.5f, " · ", lavender_dim );
+		draw_list.text( cx, y + ( wm_h - brand_th ) * 0.5f, "VENOM", lavender_accent );
+		cx += brand_tw;
+
+		draw_list.text( cx, y + ( wm_h - dot_th ) * 0.5f, " · ", dim_text );
 		cx += dot_tw + 2.0f;
 
 		const auto avatar_srv = detail::g_avatar_cache.get( steam_id );
@@ -674,17 +680,17 @@ namespace rendering {
 		}
 		else
 		{
-			draw_list.rect_filled( cx, av_y, avatar_size, avatar_size, xdraw::color{ 45, 48, 60, 255 }, xdraw::corner_radius{ av_corner } );
+			draw_list.rect_filled( cx, av_y, avatar_size, avatar_size, xdraw::color{ 27, 36, 28, 255 }, xdraw::corner_radius{ av_corner } );
 		}
 		draw_list.rect( cx, av_y, avatar_size, avatar_size, lavender_accent, xdraw::corner_radius{ av_corner }, 1.0f );
 		xdraw::get_glow( ).rect( cx, av_y, avatar_size, avatar_size, lavender_accent.alpha( 140 ), xdraw::corner_radius{ av_corner }, 2.0f );
-		cx += avatar_size + 8.0f;
+		cx += avatar_size + seg_gap;
 
 		draw_list.text( cx, y + ( wm_h - user_th ) * 0.5f, user_name.c_str( ), lavender_accent );
 		xdraw::get_glow( ).text( cx, y + ( wm_h - user_th ) * 0.5f, user_name.c_str( ), lavender_accent.alpha( 140 ) );
 		cx += user_tw;
 
-		draw_list.text( cx, y + ( wm_h - dot_th ) * 0.5f, " · ", lavender_dim );
+		draw_list.text( cx, y + ( wm_h - dot_th ) * 0.5f, " · ", dim_text );
 		cx += dot_tw;
 
 		const auto [prev_fps_vw, prev_fps_vh] = prev_fps_val[ 0 ] ? xdraw::measure_text( prev_fps_val ) : std::pair{ 0.0f, 0.0f };
@@ -736,7 +742,7 @@ namespace rendering {
 		xdraw::get_glow( ).text( cx, y + ( wm_h - fps_uh ) * 0.5f, " fps", lavender_accent.alpha( 140 ) );
 		cx += fps_uw;
 
-		draw_list.text( cx, y + ( wm_h - dot_th ) * 0.5f, " · ", lavender_dim );
+		draw_list.text( cx, y + ( wm_h - dot_th ) * 0.5f, " · ", dim_text );
 		cx += dot_tw;
 		draw_list.text( cx, y + ( wm_h - ping_vh ) * 0.5f, ping_val, white_text );
 		cx += ping_vw;
@@ -747,7 +753,7 @@ namespace rendering {
 		if ( has_map )
 		{
 			const auto [map_tw, map_th] = xdraw::measure_text( s_map_name.c_str( ) );
-			draw_list.text( cx, y + ( wm_h - dot_th ) * 0.5f, " · ", lavender_dim );
+			draw_list.text( cx, y + ( wm_h - dot_th ) * 0.5f, " · ", dim_text );
 			cx += dot_tw;
 			draw_list.text( cx, y + ( wm_h - map_th ) * 0.5f, s_map_name.c_str( ), white_text );
 			cx += map_tw;
@@ -757,18 +763,29 @@ namespace rendering {
 		{
 			const auto [tick_vw, tick_vh] = xdraw::measure_text( tick_val );
 			const auto [tick_uw, tick_uh] = xdraw::measure_text( " tick" );
-			draw_list.text( cx, y + ( wm_h - dot_th ) * 0.5f, " · ", lavender_dim );
+			draw_list.text( cx, y + ( wm_h - dot_th ) * 0.5f, " · ", dim_text );
 			cx += dot_tw;
 			draw_list.text( cx, y + ( wm_h - tick_vh ) * 0.5f, tick_val, lavender_accent );
 			cx += tick_vw;
-			draw_list.text( cx, y + ( wm_h - tick_uh ) * 0.5f, " tick", lavender_dim );
+			draw_list.text( cx, y + ( wm_h - tick_uh ) * 0.5f, " tick", dim_text );
 			cx += tick_uw;
+		}
+
+		if ( show_velocity_seg )
+		{
+			const auto [vel_vw2, vel_vh2] = xdraw::measure_text( vel_val );
+			draw_list.text( cx, y + ( wm_h - dot_th ) * 0.5f, " · ", dim_text );
+			cx += dot_tw;
+			draw_list.text( cx, y + ( wm_h - vel_vh2 ) * 0.5f, vel_val, white_text );
+			cx += vel_vw2;
+			draw_list.text( cx, y + ( wm_h - vel_uh ) * 0.5f, " u/s", dim_text );
+			cx += vel_uw;
 		}
 
 		if ( wm.show_time.value )
 		{
 			const auto [time_tw, time_th] = xdraw::measure_text( time_buf );
-			draw_list.text( cx, y + ( wm_h - dot_th ) * 0.5f, " · ", lavender_dim );
+			draw_list.text( cx, y + ( wm_h - dot_th ) * 0.5f, " · ", dim_text );
 			cx += dot_tw;
 			draw_list.text( cx, y + ( wm_h - time_th ) * 0.5f, time_buf, white_text );
 		}
@@ -981,11 +998,11 @@ namespace rendering {
 		static auto icon_w_px = 0, icon_h_px = 0;
 		static const auto kb_icon = xdraw::load_svg( R"(<svg width="13" height="11" viewBox="5 5 13 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.3 16C5.9425 16 5.63646 15.8461 5.38188 15.5384C5.12729 15.2307 5 14.8607 5 14.4286V6.57143C5 6.13929 5.12729 5.76935 5.38188 5.46161C5.63646 5.15387 5.9425 5 6.3 5H16.7C17.0575 5 17.3635 5.15387 17.6181 5.46161C17.8727 5.76935 18 6.13929 18 6.57143V14.4286C18 14.8607 17.8727 15.2307 17.6181 15.5384C17.3635 15.8461 17.0575 16 16.7 16H6.3ZM6.3 14.4286H16.7V6.57143H6.3V14.4286ZM8.9 13.6429H14.1V12.0714H8.9V13.6429ZM6.95 11.2857H8.25V9.71429H6.95V11.2857ZM8.9 11.2857H10.2V9.71429H8.9V11.2857ZM10.85 11.2857H12.15V9.71429H10.85V11.2857ZM12.8 11.2857H14.1V9.71429H12.8V11.2857ZM14.75 11.2857H16.05V9.71429H14.75V11.2857ZM6.95 8.92857H8.25V7.35714H6.95V8.92857ZM8.9 8.92857H10.2V7.35714H8.9V8.92857ZM10.85 8.92857H12.15V7.35714H10.85V8.92857ZM12.8 8.92857H14.1V7.35714H12.8V8.92857ZM14.75 8.92857H16.05V7.35714H14.75V8.92857Z" fill="#FFFFFF"/></svg>)", 3.0f, &icon_w_px, &icon_h_px );
 
-		const auto lavender_col  = xdraw::color{ 202, 205, 210, 245 };
-		const auto lavender_dim  = xdraw::color{ 164, 168, 175, 225 };
-		const auto white_col     = xdraw::color{ 232, 234, 237, 255 };
-		const auto dark_bg       = xdraw::color{ 35, 37, 41, 218 };
-		const auto border_col    = xdraw::color{ 145, 149, 156, 72 };
+		const auto lavender_col  = xdraw::color{ 240, 245, 237, 245 };
+		const auto lavender_dim  = xdraw::color{ 132, 145, 132, 225 };
+		const auto white_col     = xdraw::color{ 240, 245, 237, 255 };
+		const auto dark_bg       = xdraw::color{ 21, 27, 22, 218 };
+		const auto border_col    = xdraw::color{ 41, 53, 42, 140 };
 
 		auto& pos = settings::g_misc.m_hud_positions;
 		const float scale = ( pos.keybinds_scale.value >= 0.5f && pos.keybinds_scale.value <= 3.0f ) ? pos.keybinds_scale.value : 1.0f;
@@ -1145,7 +1162,7 @@ namespace rendering {
 		const float base_x = pos.keystrokes_x.value;
 		const float base_y = pos.keystrokes_y.value;
 
-		const auto dark_bg      = xdraw::color{ 15, 16, 20, static_cast<std::uint8_t>( 160.0f * master_alpha ) };
+		const auto dark_bg      = xdraw::color{ 21, 27, 22, static_cast<std::uint8_t>( 190.0f * master_alpha ) };
 		const auto border_col   = rendering::hud_accent( ).alpha( static_cast<std::uint8_t>( 40.0f * master_alpha ) );
 		const auto lavender_col = rendering::hud_accent( );
 		const auto white_col    = xdraw::color{ 255, 255, 255, 255 };
@@ -1475,10 +1492,10 @@ namespace rendering {
 		const auto start_x = pos.event_logs_x.value;
 		auto curr_y = pos.event_logs_y.value;
 
-		const auto dark_bg      = xdraw::color{ 35, 37, 41, 218 };
-		const auto border_col   = xdraw::color{ 145, 149, 156, 72 };
-		const auto lavender_col = xdraw::color{ 202, 205, 210, 245 };
-		const auto white_col    = xdraw::color{ 232, 234, 237, 255 };
+		const auto dark_bg      = xdraw::color{ 21, 27, 22, 218 };
+		const auto border_col   = xdraw::color{ 41, 53, 42, 140 };
+		const auto lavender_col = xdraw::color{ 240, 245, 237, 245 };
+		const auto white_col    = xdraw::color{ 240, 245, 237, 255 };
 
 		for ( auto it = s_event_logs.begin( ); it != s_event_logs.end( ); )
 		{
@@ -1597,10 +1614,10 @@ namespace rendering {
 		const auto bomb_h = std::round( 51.0f * scale );
 		const auto bomb_r = std::round( 17.0f * scale );
 
-		const auto dark_bg      = xdraw::color{ 35, 37, 41, 218 };
-		const auto border_col   = xdraw::color{ 145, 149, 156, 72 };
-		const auto lavender_col = xdraw::color{ 202, 205, 210, 245 };
-		const auto white_col    = xdraw::color{ 232, 234, 237, 255 };
+		const auto dark_bg      = xdraw::color{ 21, 27, 22, 218 };
+		const auto border_col   = xdraw::color{ 41, 53, 42, 140 };
+		const auto lavender_col = xdraw::color{ 240, 245, 237, 245 };
+		const auto white_col    = xdraw::color{ 240, 245, 237, 255 };
 
 		detail::handle_hud_drag( "bomb_hud", pos.bomb_hud_x, pos.bomb_hud_y, pos.bomb_hud_scale, bomb_w, bomb_h, 15.0f, 20.0f, draw_list );
 
@@ -1791,9 +1808,9 @@ namespace rendering {
 		auto* font = rendering::g_fonts.get_inter_bold( std::round( 15.0f * scale ) );
 		xdraw::push_font( font );
 
-		const auto dark_bg      = xdraw::color{ 15, 16, 20, 160 };
+		const auto dark_bg      = xdraw::color{ 21, 27, 22, 190 };
 		const auto border_col   = rendering::hud_accent( ).alpha( 40 );
-		const auto badge_bg     = xdraw::color{ 25, 27, 36, 180 };
+		const auto badge_bg     = xdraw::color{ 27, 36, 28, 200 };
 		const auto lavender_col = rendering::hud_accent( );
 
 		float max_row_w = 140.0f * scale;
@@ -1838,7 +1855,7 @@ namespace rendering {
 			}
 			else
 			{
-				draw_list.circle_filled( badge_cx, badge_cy, av_r, xdraw::color{ 45, 48, 60, 255 } );
+				draw_list.circle_filled( badge_cx, badge_cy, av_r, xdraw::color{ 27, 36, 28, 255 } );
 			}
 			draw_list.circle( badge_cx, badge_cy, av_r, lavender_col, 0.7f );
 			xdraw::get_glow( ).circle( badge_cx, badge_cy, av_r, lavender_col.alpha( 140 ), 1.5f );
@@ -1971,7 +1988,7 @@ namespace rendering {
 
 			const auto alpha_u8 = static_cast<std::uint8_t>( std::clamp( st.alpha, 0.0f, 1.0f ) * 255.0f );
 
-			const xdraw::color col = is_hit ? xdraw::color{ 28, 190, 84, alpha_u8 } : xdraw::color{ 255, 255, 255, alpha_u8 };
+			const xdraw::color col = is_hit ? xdraw::color{ 181, 255, 50, alpha_u8 } : xdraw::color{ 255, 255, 255, alpha_u8 };
 
 			const auto [w, h] = xdraw::measure_text( def.tag );
 			items.push_back( { def.tag, col, w, h } );
