@@ -142,7 +142,17 @@ namespace rendering {
                         }
                 }
 
-        } // namespace detail
+        static xdraw::color lerp_color( xdraw::color a, xdraw::color b, float t )
+                {
+                        const auto u = std::clamp( t, 0.0f, 1.0f );
+                        const auto ch = [ u ]( std::uint8_t x, std::uint8_t y ) -> std::uint8_t
+                        {
+                                return static_cast< std::uint8_t >( static_cast< float >( x ) + ( static_cast< float >( y ) - static_cast< float >( x ) ) * u + 0.5f );
+                        };
+                        return xdraw::color{ ch( a.r, b.r ), ch( a.g, b.g ), ch( a.b, b.b ), ch( a.a, b.a ) };
+                }
+
+                } // namespace detail
 
         void menu::initialize_graphics( )
         {
@@ -152,7 +162,7 @@ namespace rendering {
                 // The VENOM shell draws its glyphs with lines, so no atlas icons
                 // are required. Mark base graphics ready; the intro waits for
                 // the font atlas declared by context::ui_assets_ready().
-                this->m_textures.user.resource.reset( );
+                if ( auto* srv = this->m_textures.user.resource.Get( ) ) { srv->Release( ); this->m_textures.user.resource.Detach( ); }
                 this->m_intro_base_graphics_ready = true;
         }
 
@@ -176,7 +186,7 @@ namespace rendering {
                         const auto [ tab, subtab ] = detail::map_category_to_tab( e.category_lower );
                         e.tab = tab;
                         e.subtab = subtab;
-                        e.bind_key = s->bind->key;
+                        e.bind_key = s->bind.key;
                         this->m_search_entries.push_back( std::move( e ) );
                 }
         }
@@ -372,7 +382,7 @@ namespace rendering {
                 tokens::col_card = xdraw::color{ 21, 27, 22, 235 };
                 tokens::col_elevated = xdraw::color{ 27, 36, 28, 240 };
                 tokens::col_dark = xdraw::color{ 9, 11, 10, 245 };
-                settings::g_misc.m_hud_accent = tokens::col_accent;
+                settings::g_misc.m_hud_accent.color = tokens::col_accent;
         }
 
 	void menu::sync_theme_style( ) const
@@ -579,7 +589,7 @@ namespace rendering {
                 const auto card_hover_t = xui::anim::lerp( xui::fnv1a( "venom_user_card_h" ), card_hovered ? 1.0f : 0.0f, 11.0f );
 
                 dl.rect_filled( card.x, card.y, card.w, card.h, xdraw::color{ 21, 27, 22, static_cast< std::uint8_t >( 240.0f * fade ) }, xdraw::corner_radius{ 12.0f } );
-                dl.rect( card.x, card.y, card.w, card.h, xdraw::lerp( xdraw::color{ 41, 53, 42, 255 }, tokens::col_accent, card_hover_t * 0.6f ).alpha( static_cast< std::uint8_t >( 255.0f * fade ) ), xdraw::corner_radius{ 12.0f }, 1.0f );
+                dl.rect( card.x, card.y, card.w, card.h, detail::lerp_color( xdraw::color{ 41, 53, 42, 255 }, tokens::col_accent, card_hover_t * 0.6f ).alpha( static_cast< std::uint8_t >( 255.0f * fade ) ), xdraw::corner_radius{ 12.0f }, 1.0f );
 
                 if ( this->m_textures.user.resource )
                 {

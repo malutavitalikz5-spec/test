@@ -127,6 +127,7 @@ namespace rendering {
 		float m_user_avatar_retry_delay{};
 		std::string m_search_query{};
 		std::vector<std::size_t> m_search_visible_indices{};
+		int m_search_highlight{};
 
 		struct search_entry
 		{
