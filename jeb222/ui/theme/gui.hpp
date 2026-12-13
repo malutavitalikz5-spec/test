@@ -23,12 +23,12 @@ public:
     int m_rage_subtab = 0;
     vector < const char* > rage_subtabs = { "General", "Anti aim", "Subtab" };
 
-    color_t accent_color = { 0.3f, 0.49f, 1.f, 1.f };
+    color_t accent_color = { 0.71f, 1.f, 0.196f, 1.f }; // VENOM #B5FF32
 
-    color_t text = { 1.f, 1.f, 1.f, 1.f };
-    color_t text_disabled = { 0.51f, 0.52f, 0.56f, 1.f };
+    color_t text = { 0.94f, 0.96f, 0.93f, 1.f }; // #F0F5ED
+    color_t text_disabled = { 0.52f, 0.57f, 0.52f, 1.f }; // #849184
 
-    color_t border = { 1.f, 1.f, 1.f, 0.03f };
+    color_t border = { 0.16f, 0.21f, 0.165f, 1.f }; // #29352A
 
     color_t frame_inactive = { 0.023f, 0.039f, 0.07f, 1.f };
     color_t frame_active = { 0.043f, 0.07f, 0.137f, 1.f };

@@ -135,59 +135,59 @@ namespace xui {
 
 	struct style
 	{
-		float rounding{ 12.0f };
-		float checkbox_rounding{ 7.0f };
-		float slider_rounding{ 2.0f };
-		float button_rounding{ 8.0f };
-		float keybind_rounding{ 6.0f };
-		float combo_rounding{ 6.0f };
-		float popup_rounding{ 8.0f };
-		float combo_popup_rounding{ 6.0f };
-		float picker_popup_rounding{ 8.0f };
-		float color_swatch_rounding{ 4.0f };
-		float text_input_rounding{ 6.0f };
+		float rounding{ 14.0f };
+		float checkbox_rounding{ 6.0f };
+		float slider_rounding{ 3.0f };
+		float button_rounding{ 10.0f };
+		float keybind_rounding{ 8.0f };
+		float combo_rounding{ 9.0f };
+		float popup_rounding{ 12.0f };
+		float combo_popup_rounding{ 12.0f };
+		float picker_popup_rounding{ 12.0f };
+		float color_swatch_rounding{ 6.0f };
+		float text_input_rounding{ 9.0f };
 
-		float window_pad_x{ 12.0f };
-		float window_pad_y{ 12.0f };
+		float window_pad_x{ 14.0f };
+		float window_pad_y{ 14.0f };
 		float window_bottom_reserve{ 0.0f };
-		float item_spacing_x{ 8.0f };
-		float item_spacing_y{ 8.0f };
+		float item_spacing_x{ 12.0f };
+		float item_spacing_y{ 11.0f };
 		float frame_pad_x{ 8.0f };
 		float frame_pad_y{ 4.0f };
 		float border_thickness{ 1.0f };
 
-		float checkbox_size{ 16.0f };
-		float slider_h{ 4.0f };
-		float keybind_w{ 80.0f };
-		float keybind_h{ 22.0f };
-		float combo_h{ 24.0f };
-		float combo_item_h{ 22.0f };
-		float swatch_w{ 26.0f };
-		float swatch_h{ 16.0f };
-		float text_input_h{ 24.0f };
+		float checkbox_size{ 19.0f };
+		float slider_h{ 6.0f };
+		float keybind_w{ 96.0f };
+		float keybind_h{ 26.0f };
+		float combo_h{ 28.0f };
+		float combo_item_h{ 26.0f };
+		float swatch_w{ 28.0f };
+		float swatch_h{ 18.0f };
+		float text_input_h{ 28.0f };
 
-		xdraw::color window_bg{ 11, 11, 16, 185 };
-		xdraw::color window_border{ 30, 30, 42, 160 };
+		xdraw::color window_bg{ 9, 11, 10, 248 };
+		xdraw::color window_border{ 41, 53, 42, 255 };
 
-		xdraw::color child_bg{ 18, 18, 25, 200 };
-		xdraw::color child_border{ 36, 36, 48, 150 };
+		xdraw::color child_bg{ 21, 27, 22, 240 };
+		xdraw::color child_border{ 41, 53, 42, 255 };
 
 		xdraw::color checkbox_bg{ 30, 30, 38, 220 };
 		xdraw::color checkbox_border{ 46, 46, 58, 180 };
-		xdraw::color checkbox_mark{ 167, 139, 250, 255 };
+		xdraw::color checkbox_mark{ 181, 255, 50, 255 };
 		xdraw::color checkbox_mark_icon{ 255, 255, 255, 255 };
 
-		xdraw::color slider_track{ 26, 26, 36, 255 };
-		xdraw::color slider_fill{ 167, 139, 250, 255 };
+		xdraw::color slider_track{ 27, 36, 28, 255 };
+		xdraw::color slider_fill{ 181, 255, 50, 255 };
 
-		xdraw::color button_bg{ 24, 24, 32, 230 };
-		xdraw::color button_border{ 42, 42, 56, 180 };
-		xdraw::color button_hovered{ 34, 34, 46, 255 };
-		xdraw::color button_active{ 167, 139, 250, 255 };
+		xdraw::color button_bg{ 27, 36, 28, 245 };
+		xdraw::color button_border{ 41, 53, 42, 255 };
+		xdraw::color button_hovered{ 139, 234, 36, 255 };
+		xdraw::color button_active{ 181, 255, 50, 255 };
 
 		xdraw::color keybind_bg{ 24, 24, 32, 230 };
 		xdraw::color keybind_border{ 42, 42, 56, 180 };
-		xdraw::color keybind_waiting{ 167, 139, 250, 255 };
+		xdraw::color keybind_waiting{ 181, 255, 50, 255 };
 
 		xdraw::color combo_bg{ 20, 20, 28, 230 };
 		xdraw::color combo_border{ 38, 38, 52, 180 };
@@ -196,7 +196,7 @@ namespace xui {
 		xdraw::color combo_popup_bg{ 18, 18, 24, 250 };
 		xdraw::color combo_popup_border{ 42, 42, 56, 220 };
 		xdraw::color combo_popup_item_hovered{ 28, 28, 38, 255 };
-		xdraw::color combo_popup_item_selected{ 167, 139, 250, 45 };
+		xdraw::color combo_popup_item_selected{ 181, 255, 50, 56 };
 
 		xdraw::color popup_bg{ 18, 18, 24, 250 };
 		xdraw::color popup_border{ 42, 42, 56, 220 };
@@ -209,11 +209,11 @@ namespace xui {
 		xdraw::color text_input_bg{ 20, 20, 28, 230 };
 		xdraw::color text_input_border{ 38, 38, 52, 180 };
 
-		xdraw::color separator{ 167, 139, 250, 30 };
+		xdraw::color separator{ 41, 53, 42, 255 };
 
-		xdraw::color text{ 245, 245, 250, 245 };
-		xdraw::color text_dim{ 128, 130, 152, 220 };
-		xdraw::color accent{ 167, 139, 250, 255 };
+		xdraw::color text{ 240, 245, 237, 245 };
+		xdraw::color text_dim{ 132, 145, 132, 232 };
+		xdraw::color accent{ 181, 255, 50, 255 }; // VENOM #B5FF32
 	};
 
 	enum class style_var

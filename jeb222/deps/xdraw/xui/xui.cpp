@@ -2277,13 +2277,13 @@ namespace xui {
 			const style& st,
 			float alpha_mult = 1.0f )
 		{
-			constexpr auto box_sz{ 16.0f };
+			constexpr auto box_sz{ 19.0f };
 			const auto box_y = y + ( size - box_sz ) * 0.5f;
 			const auto r = 4.0f;
 
-			const auto bg_off = xdraw::color{ 20, 21, 28, static_cast< std::uint8_t >( 220 * alpha_mult ) };
+			const auto bg_off = xdraw::color{ 27, 36, 28, static_cast< std::uint8_t >( 220 * alpha_mult ) };
 			const auto bg_on = st.accent;
-			const auto border_off = xdraw::color{ 42, 44, 58, static_cast< std::uint8_t >( 200 * alpha_mult ) };
+			const auto border_off = xdraw::color{ 41, 53, 42, static_cast< std::uint8_t >( 200 * alpha_mult ) };
 			const auto border_on = st.accent;
 
 			const auto bg_col = lerp( bg_off, bg_on, t );
@@ -2299,7 +2299,7 @@ namespace xui {
 			{
 				const auto cx = x + box_sz * 0.5f;
 				const auto cy = box_y + box_sz * 0.5f;
-				auto check_col = xdraw::color{ 255, 255, 255, static_cast< std::uint8_t >( 255 * t * alpha_mult ) };
+				auto check_col = xdraw::color{ 9, 11, 10, static_cast< std::uint8_t >( 255 * t * alpha_mult ) };
 				dl.line( cx - 4.0f, cy, cx - 1.0f, cy + 3.0f, check_col, 1.8f );
 				dl.line( cx - 1.0f, cy + 3.0f, cx + 4.5f, cy - 3.0f, check_col, 1.8f );
 			}
@@ -2710,11 +2710,11 @@ namespace xui {
 
 					if ( hovered || active )
 					{
-						dl.rect_filled( rr.x, rr.y, rr.w, rr.h, xdraw::color{ 34, 38, 52, static_cast< std::uint8_t >( ( active ? 220 : 160 ) * alpha_mult ) }, xdraw::corner_radius{ 4.0f } );
+						dl.rect_filled( rr.x, rr.y, rr.w, rr.h, xdraw::color{ 27, 36, 28, static_cast< std::uint8_t >( ( active ? 220 : 160 ) * alpha_mult ) }, xdraw::corner_radius{ 4.0f } );
 					}
 
 					const float cy = rr.y + rr.h * 0.5f;
-					const auto text_col = xdraw::color{ 220, 224, 235, static_cast< std::uint8_t >( 240 * alpha_mult ) };
+					const auto text_col = xdraw::color{ 240, 245, 237, static_cast< std::uint8_t >( 240 * alpha_mult ) };
 
 					if ( i < k ) // Existing bind
 					{
@@ -2739,7 +2739,7 @@ namespace xui {
 					}
 					else if ( i == k + 2 ) // Reset
 					{
-						dl.line( menu.x + 4.0f, rr.y - 2.5f, menu.right( ) - 4.0f, rr.y - 2.5f, xdraw::color{ 36, 38, 50, static_cast< std::uint8_t >( 200 * alpha_mult ) }, 1.0f );
+						dl.line( menu.x + 4.0f, rr.y - 2.5f, menu.right( ) - 4.0f, rr.y - 2.5f, xdraw::color{ 41, 53, 42, static_cast< std::uint8_t >( 200 * alpha_mult ) }, 1.0f );
 						const auto danger_col = xdraw::color{ 235, 82, 82, static_cast< std::uint8_t >( 255 * alpha_mult ) };
 						this->draw_undo_icon( dl, rr.x + 10.0f, cy, danger_col );
 						dl.text( rr.x + 22.0f, cy - 6.5f, "Reset", danger_col );
@@ -2768,11 +2768,11 @@ namespace xui {
 								const bool hovered = sr.contains( input.mouse_x, input.mouse_y );
 								if ( hovered && r != 4 )
 								{
-									dl.rect_filled( sr.x, sr.y, sr.w, sr.h, xdraw::color{ 28, 31, 42, static_cast< std::uint8_t >( 160 * sub_alpha ) }, xdraw::corner_radius{ 4.0f } );
+									dl.rect_filled( sr.x, sr.y, sr.w, sr.h, xdraw::color{ 21, 27, 22, static_cast< std::uint8_t >( 160 * sub_alpha ) }, xdraw::corner_radius{ 4.0f } );
 								}
 
 								const float cy = sr.y + sr.h * 0.5f;
-								const auto text_col = xdraw::color{ 210, 215, 228, static_cast< std::uint8_t >( 240 * sub_alpha ) };
+								const auto text_col = xdraw::color{ 132, 145, 132, static_cast< std::uint8_t >( 240 * sub_alpha ) };
 
 								if ( r == 0 ) // Key
 								{
@@ -2785,9 +2785,9 @@ namespace xui {
 									const float chip_h = 16.0f;
 									const auto cr = rect{ sr.right( ) - chip_w - 6.0f, cy - chip_h * 0.5f, chip_w, chip_h };
 
-									auto chip_bg = this->m_listening ? xdraw::color{ 118, 148, 255, static_cast< std::uint8_t >( 120 + 100 * std::sin( this->m_listen_pulse ) ) } : xdraw::color{ 30, 33, 44, static_cast< std::uint8_t >( 240 * sub_alpha ) };
+									auto chip_bg = this->m_listening ? xdraw::color{ 181, 255, 50, static_cast< std::uint8_t >( 120 + 100 * std::sin( this->m_listen_pulse ) ) } : xdraw::color{ 21, 27, 22, 44, static_cast< std::uint8_t >( 240 * sub_alpha ) };
 									dl.rect_filled( cr.x, cr.y, cr.w, cr.h, chip_bg, xdraw::corner_radius{ 4.0f } );
-									dl.rect( cr.x, cr.y, cr.w, cr.h, xdraw::color{ 55, 60, 78, static_cast< std::uint8_t >( 220 * sub_alpha ) }, xdraw::corner_radius{ 4.0f } );
+									dl.rect( cr.x, cr.y, cr.w, cr.h, xdraw::color{ 41, 53, 42, static_cast< std::uint8_t >( 220 * sub_alpha ) }, xdraw::corner_radius{ 4.0f } );
 									dl.text( cr.x + ( cr.w - kw ) * 0.5f, cr.y + ( cr.h - kh ) * 0.5f, k_str, xdraw::color{ 255, 255, 255, static_cast< std::uint8_t >( 255 * sub_alpha ) } );
 								}
 								else if ( r == 1 ) // Mode
@@ -2801,8 +2801,8 @@ namespace xui {
 									const float pill_h = 16.0f;
 									const auto pr = rect{ sr.right( ) - pill_w - 22.0f, cy - pill_h * 0.5f, pill_w, pill_h };
 
-									dl.rect_filled( pr.x, pr.y, pr.w, pr.h, xdraw::color{ 30, 33, 44, static_cast< std::uint8_t >( 240 * sub_alpha ) }, xdraw::corner_radius{ 4.0f } );
-									dl.rect( pr.x, pr.y, pr.w, pr.h, xdraw::color{ 55, 60, 78, static_cast< std::uint8_t >( 220 * sub_alpha ) }, xdraw::corner_radius{ 4.0f } );
+									dl.rect_filled( pr.x, pr.y, pr.w, pr.h, xdraw::color{ 21, 27, 22, 44, static_cast< std::uint8_t >( 240 * sub_alpha ) }, xdraw::corner_radius{ 4.0f } );
+									dl.rect( pr.x, pr.y, pr.w, pr.h, xdraw::color{ 41, 53, 42, static_cast< std::uint8_t >( 220 * sub_alpha ) }, xdraw::corner_radius{ 4.0f } );
 									dl.circle_filled( pr.x + 5.0f, cy, 2.5f, xdraw::color{ 240, 242, 248, static_cast< std::uint8_t >( 255 * sub_alpha ) } );
 									dl.text( pr.x + 10.0f, pr.y + ( pr.h - mh ) * 0.5f, m_str, xdraw::color{ 240, 242, 248, static_cast< std::uint8_t >( 255 * sub_alpha ) } );
 
@@ -2823,8 +2823,8 @@ namespace xui {
 										const float val_frac = std::clamp( ( cur->target_float - min_v ) / std::max( 0.001f, max_v - min_v ), 0.0f, 1.0f );
 										const auto tr = rect{ sr.right( ) - 64.0f, cy - 2.0f, 56.0f, 4.0f };
 
-										dl.rect_filled( tr.x, tr.y, tr.w, tr.h, xdraw::color{ 36, 40, 52, static_cast< std::uint8_t >( 255 * sub_alpha ) }, xdraw::corner_radius{ 2.0f } );
-										dl.rect_filled( tr.x, tr.y, tr.w * val_frac, tr.h, xdraw::color{ 110, 140, 255, static_cast< std::uint8_t >( 255 * sub_alpha ) }, xdraw::corner_radius{ 2.0f } );
+										dl.rect_filled( tr.x, tr.y, tr.w, tr.h, xdraw::color{ 27, 36, 28, static_cast< std::uint8_t >( 255 * sub_alpha ) }, xdraw::corner_radius{ 2.0f } );
+										dl.rect_filled( tr.x, tr.y, tr.w * val_frac, tr.h, xdraw::color{ 181, 255, 50, static_cast< std::uint8_t >( 255 * sub_alpha ) }, xdraw::corner_radius{ 2.0f } );
 										dl.circle_filled( tr.x + tr.w * val_frac, cy, 4.5f, xdraw::color{ 245, 245, 255, static_cast< std::uint8_t >( 255 * sub_alpha ) } );
 									}
 									else
@@ -2840,7 +2840,7 @@ namespace xui {
 								}
 								else if ( r == 4 ) // Delete
 								{
-									dl.line( anim_sub.x + 4.0f, sr.y - 2.5f, anim_sub.right( ) - 4.0f, sr.y - 2.5f, xdraw::color{ 36, 38, 50, static_cast< std::uint8_t >( 200 * sub_alpha ) }, 1.0f );
+									dl.line( anim_sub.x + 4.0f, sr.y - 2.5f, anim_sub.right( ) - 4.0f, sr.y - 2.5f, xdraw::color{ 41, 53, 42, static_cast< std::uint8_t >( 200 * sub_alpha ) }, 1.0f );
 									const auto danger_col = xdraw::color{ 235, 82, 82, static_cast< std::uint8_t >( 255 * sub_alpha ) };
 									this->draw_trash_icon( dl, sr.x + 10.0f, cy, danger_col );
 									dl.text( sr.x + 22.0f, cy - 6.5f, "Delete", danger_col );
@@ -2860,7 +2860,7 @@ namespace xui {
 							const float hy = anim_sub.y + k_pad + static_cast< float >( row_idx ) * 20.0f;
 							char row_txt[ 64 ];
 							std::snprintf( row_txt, sizeof( row_txt ), "%s [%s]", s->name.c_str( ), vk_name( s->bind.key ) );
-							dl.text( anim_sub.x + 10.0f, hy, row_txt, xdraw::color{ 210, 214, 225, static_cast< std::uint8_t >( 240 * sub_alpha ) } );
+							dl.text( anim_sub.x + 10.0f, hy, row_txt, xdraw::color{ 132, 145, 132, static_cast< std::uint8_t >( 240 * sub_alpha ) } );
 							row_idx++;
 						}
 					}
@@ -2924,26 +2924,26 @@ namespace xui {
 
 			void render_popup_box( xdraw::draw_list& dl, const rect& r, float alpha_mult ) const
 			{
-				const auto pr = 8.0f;
+				const auto pr = 12.0f;
 				dl.rect_filled_blurred( r.x, r.y, r.w, r.h, xdraw::corner_radius{ pr }, xdraw::color{ 255, 255, 255, static_cast< std::uint8_t >( 200.0f * alpha_mult ) } );
-				dl.rect_filled( r.x, r.y, r.w, r.h, xdraw::color{ 19, 20, 27, static_cast< std::uint8_t >( 252 * alpha_mult ) }, xdraw::corner_radius{ pr } );
-				dl.rect( r.x, r.y, r.w, r.h, xdraw::color{ 42, 45, 58, static_cast< std::uint8_t >( 230 * alpha_mult ) }, xdraw::corner_radius{ pr } );
+				dl.rect_filled( r.x, r.y, r.w, r.h, xdraw::color{ 16, 20, 17, static_cast< std::uint8_t >( 252 * alpha_mult ) }, xdraw::corner_radius{ pr } );
+				dl.rect( r.x, r.y, r.w, r.h, xdraw::color{ 41, 53, 42, static_cast< std::uint8_t >( 230 * alpha_mult ) }, xdraw::corner_radius{ pr } );
 			}
 
 			void draw_switch( xdraw::draw_list& dl, float x, float y, bool active, float alpha_mult ) const
 			{
-				const float w = 24.0f;
-				const float h = 13.0f;
-				const float r = 6.5f;
+				const float w = 34.0f;
+				const float h = 19.0f;
+				const float r = 9.5f;
 				if ( active )
 				{
-					dl.rect_filled( x, y, w, h, xdraw::color{ 236, 238, 245, static_cast< std::uint8_t >( 255 * alpha_mult ) }, xdraw::corner_radius{ r } );
-					dl.circle_filled( x + w - r, y + r, 4.2f, xdraw::color{ 26, 28, 38, static_cast< std::uint8_t >( 255 * alpha_mult ) } );
+					dl.rect_filled( x, y, w, h, xdraw::color{ 181, 255, 50, static_cast< std::uint8_t >( 255 * alpha_mult ) }, xdraw::corner_radius{ r } );
+					dl.circle_filled( x + w - r, y + r, 6.0f, xdraw::color{ 9, 11, 10, static_cast< std::uint8_t >( 255 * alpha_mult ) } );
 				}
 				else
 				{
-					dl.rect_filled( x, y, w, h, xdraw::color{ 36, 39, 50, static_cast< std::uint8_t >( 255 * alpha_mult ) }, xdraw::corner_radius{ r } );
-					dl.circle_filled( x + r, y + r, 4.2f, xdraw::color{ 110, 115, 130, static_cast< std::uint8_t >( 255 * alpha_mult ) } );
+					dl.rect_filled( x, y, w, h, xdraw::color{ 27, 36, 28, static_cast< std::uint8_t >( 255 * alpha_mult ) }, xdraw::corner_radius{ r } );
+					dl.circle_filled( x + r, y + r, 6.0f, xdraw::color{ 132, 145, 132, static_cast< std::uint8_t >( 255 * alpha_mult ) } );
 				}
 			}
 

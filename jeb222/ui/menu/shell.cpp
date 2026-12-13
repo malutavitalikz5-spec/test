@@ -81,10 +81,10 @@ namespace rendering {
 
 
 		// ═══ Blur glass layout constants ═══
-		constexpr float k_sb_w       = 152.0f;
+		constexpr float k_sb_w       = 208.0f;
 		constexpr float k_sb_gap     = 8.0f;
-		constexpr float k_cnt_pad    = 8.0f;
-		constexpr float k_body_pad   = 6.0f;
+		constexpr float k_cnt_pad    = 14.0f;
+		constexpr float k_body_pad   = 10.0f;
 
 		struct nav_t { const char* cat; const char* label; int tab; int sub; int mode; bool vw; int icon; };
 		constexpr nav_t k_nav[ ] =
@@ -1301,10 +1301,10 @@ namespace rendering {
 			// A single direct-to-settings layout: grouped navigation on the left,
 			// two-column settings pages on the right. No dashboard/workspace screen.
 			const auto wx = this->m_x, wy = this->m_y, ww = this->m_w, wh = this->m_h;
-			const float header_h = 48.0f;
+			const float header_h = 54.0f;
 			const float rail_x = wx + 10.0f;
 			const float rail_y = wy + header_h + 8.0f;
-			const float rail_w = 146.0f;
+			const float rail_w = 196.0f;
 			const float rail_h = wh - header_h - 18.0f;
 			const float content_x = rail_x + rail_w + 12.0f;
 			const float content_y = wy + header_h + 10.0f;
@@ -1323,8 +1323,8 @@ namespace rendering {
 			// Keep the menu clean and neutral; no anime artwork is drawn in the window.
 
 			// Header: restrained wordmark and compact search field.
-			dl.rect_filled( wx + 1.0f, wy + 1.0f, ww - 2.0f, header_h, xdraw::color{ 255, 255, 255, 7 }, xdraw::corner_radius{ 18.0f, 18.0f, 8.0f, 8.0f } );
-			dl.line( wx + 14.0f, wy + header_h, wx + ww - 14.0f, wy + header_h, xdraw::color{ 220, 223, 228, 24 }, 1.0f );
+			dl.rect_filled( wx + 1.0f, wy + 1.0f, ww - 2.0f, header_h, xdraw::color{ 16, 20, 17, 255 }, xdraw::corner_radius{ 18.0f, 18.0f, 8.0f, 8.0f } );
+			dl.line( wx + 14.0f, wy + header_h, wx + ww - 14.0f, wy + header_h, xdraw::color{ 41, 53, 42, 255 }, 1.0f );
             // Keep the header clean; the ESTRA wordmark is intentionally hidden.
 
             // Transparent navigation area with a thin divider between columns.
@@ -1340,10 +1340,10 @@ namespace rendering {
             static constexpr const char* group_names[] = { "AIMBOT", "VISUALS", "MISC", "SKINS" };
             static constexpr int group_count = static_cast<int>(std::size(group_names));
             float nav_y = rail_y + 10.0f;
-            constexpr float group_h = 30.0f;
+            constexpr float group_h = 36.0f;
             constexpr float group_gap = 3.0f;
-            constexpr float child_h = 27.0f;
-            constexpr float child_gap = 2.0f;
+            constexpr float child_h = 32.0f;
+            constexpr float child_gap = 3.0f;
             const bool nav_input_enabled = !xui::ctx().overlay_blocking();
             const ULONGLONG nav_now = GetTickCount64();
 
@@ -1409,7 +1409,7 @@ namespace rendering {
 				const auto group_anim = xui::anim::lerp(xui::fnv1a("archive_group") + g, expanded ? 1.0f : 0.0f, expanded ? 7.0f : 22.0f, 0.0f);
 				if (group_anim > 0.01f)
 					dl.rect_filled(group_hit.x, group_hit.y, group_hit.w, group_hit.h,
-						xdraw::color{ 255, 255, 255, static_cast<std::uint8_t>((group_hovered ? 22.0f : 15.0f) * group_anim) }, xdraw::corner_radius{ 7.0f });
+						xdraw::color{ 27, 36, 28, static_cast<std::uint8_t>((group_hovered ? 235.0f : 170.0f) * group_anim) }, xdraw::corner_radius{ 10.0f });
 
 				xdraw::push_font(rendering::g_fonts.gui_font[rendering::fonts::size::petite]);
 				dl.text(group_hit.x + 11.0f, group_hit.y + 8.0f, group_names[g],
@@ -1442,7 +1442,7 @@ namespace rendering {
 						const auto child_anim = xui::anim::lerp(xui::fnv1a("archive_subnav") + i, (active || hovered) ? 1.0f : 0.0f, 12.0f, active ? 1.0f : 0.0f);
 						if (child_anim > 0.01f && hit.h > 1.0f)
 							dl.rect_filled(hit.x, hit.y, hit.w, hit.h,
-								xdraw::color{ 255, 255, 255, static_cast<std::uint8_t>((active ? 25.0f : 13.0f) * child_anim * group_anim) }, xdraw::corner_radius{ 6.0f });
+								xdraw::color{ 181, 255, 50, static_cast<std::uint8_t>((active ? 46.0f : 18.0f) * child_anim * group_anim) }, xdraw::corner_radius{ 10.0f });
 						xdraw::push_font(rendering::g_fonts.gui_font[rendering::fonts::size::petite]);
 						dl.text(hit.x + 12.0f, hit.y + 6.0f, item.label, (active || hovered) ? tokens::col_text : tokens::col_text_dim);
 						xdraw::pop_font();
@@ -1471,7 +1471,7 @@ namespace rendering {
             const bool config_hover = input.in_rect( config_hit ) && !xui::ctx( ).overlay_blocking( );
             dl.text( config_hit.x + 2.0f, config_hit.y + 5.0f, "CONFIG", config_hover ? tokens::col_text : tokens::col_text_dim );
             if ( config_hover && input.mouse_clicked ) { this->m_dashboard = false; this->m_tab = 4; this->m_subtab = 0; this->close_search( ); }
-            dl.line( rail_x + 12.0f, utility_y - 5.0f, rail_x + rail_w - 12.0f, utility_y - 5.0f, xdraw::color{ 220, 223, 228, 22 }, 1.0f );
+            dl.line( rail_x + 12.0f, utility_y - 5.0f, rail_x + rail_w - 12.0f, utility_y - 5.0f, xdraw::color{ 41, 53, 42, 255 }, 1.0f );
             const xui::rect settings_hit{ rail_x + 12.0f, utility_y + 1.0f, 28.0f, 27.0f };
             const bool settings_hover = input.in_rect( settings_hit ) && !xui::ctx( ).overlay_blocking( );
             if ( this->m_textures.settings.resource ) dl.image( settings_hit.x + 6.0f, settings_hit.y + 5.0f, 16.0f, 16.0f, this->m_textures.settings.resource.Get( ), settings_hover ? tokens::col_text : tokens::col_text_dim );
@@ -1487,10 +1487,10 @@ namespace rendering {
                     this->m_font_settings_open = false;
 
                 dl.rect_filled_blurred( music_popup.x, music_popup.y, music_popup.w, music_popup.h, xdraw::corner_radius{ 7.0f } );
-                dl.rect_filled( music_popup.x, music_popup.y, music_popup.w, music_popup.h, xdraw::color{ 31, 33, 37, 245 }, xdraw::corner_radius{ 7.0f } );
-                dl.rect( music_popup.x, music_popup.y, music_popup.w, music_popup.h, xdraw::color{ 118, 122, 130, 105 }, xdraw::corner_radius{ 7.0f }, 1.0f );
+                dl.rect_filled( music_popup.x, music_popup.y, music_popup.w, music_popup.h, xdraw::color{ 16, 20, 17, 252 }, xdraw::corner_radius{ 12.0f } );
+                dl.rect( music_popup.x, music_popup.y, music_popup.w, music_popup.h, xdraw::color{ 41, 53, 42, 255 }, xdraw::corner_radius{ 12.0f }, 1.0f );
                 if ( popup_hover )
-                    dl.rect_filled( music_popup.x + 3.0f, music_popup.y + 3.0f, music_popup.w - 6.0f, music_popup.h - 6.0f, xdraw::color{ 255, 255, 255, 13 }, xdraw::corner_radius{ 5.0f } );
+                    dl.rect_filled( music_popup.x + 3.0f, music_popup.y + 3.0f, music_popup.w - 6.0f, music_popup.h - 6.0f, xdraw::color{ 27, 36, 28, 255 }, xdraw::corner_radius{ 9.0f } );
                 xdraw::push_font( rendering::g_fonts.gui_font[ rendering::fonts::size::normal ] );
                 dl.text( music_popup.x + 12.0f, music_popup.y + 9.0f, "Music", tokens::col_text );
                 xdraw::pop_font( );
@@ -1520,7 +1520,7 @@ namespace rendering {
 				xdraw::push_font( rendering::g_fonts.gui_font_bold[ rendering::fonts::size::big ] );
 				dl.text( content_x + 4.0f, content_y + 1.0f, page_title, tokens::col_text );
 				xdraw::pop_font( );
-				dl.line( content_x + 4.0f, content_y + 34.0f, content_x + content_w - 4.0f, content_y + 34.0f, xdraw::color{ 220, 223, 228, 20 }, 1.0f );
+				dl.line( content_x + 4.0f, content_y + 34.0f, content_x + content_w - 4.0f, content_y + 34.0f, xdraw::color{ 41, 53, 42, 255 }, 1.0f );
 
 				const auto old_x = this->m_x, old_y = this->m_y, old_w = this->m_w, old_h = this->m_h;
 				this->m_x = content_x; this->m_y = content_y; this->m_w = content_w; this->m_h = content_h;
@@ -1743,61 +1743,78 @@ namespace rendering {
 
 	void menu::sync_theme_style( ) const
 	{
-		// Fixed graphite / silver palette. HUD accent settings do not recolor the menu.
-		tokens::col_accent = xdraw::color{ 205, 208, 214, 255 };
-		tokens::col_text = xdraw::color{ 240, 241, 243, 250 };
-		tokens::col_text_dim = xdraw::color{ 151, 155, 162, 232 };
-		tokens::col_card = xdraw::color{ 25, 27, 30, 184 };
-		tokens::col_elevated = xdraw::color{ 37, 39, 43, 214 };
-		tokens::col_dark = xdraw::color{ 8, 9, 11, 235 };
+		// VENOM Dark Industrial palette. HUD accent settings do not recolor the menu.
+		tokens::col_accent = xdraw::color{ 181, 255, 50, 255 }; // VENOM #B5FF32
+		tokens::col_text = xdraw::color{ 240, 245, 237, 250 }; // #F0F5ED
+		tokens::col_text_dim = xdraw::color{ 132, 145, 132, 232 }; // #849184
+		tokens::col_card = xdraw::color{ 21, 27, 22, 235 }; // #151B16
+		tokens::col_elevated = xdraw::color{ 27, 36, 28, 240 }; // #1B241C
+		tokens::col_dark = xdraw::color{ 9, 11, 10, 245 }; // #090B0A
 
 		auto& style = xui::ctx( ).style;
 		style.accent = tokens::col_accent;
-		style.rounding = 12.0f;
-		style.window_bg = xdraw::color{ 9, 10, 16, 164 };
-		style.child_bg = xdraw::color{ 22, 24, 27, 174 };
-		style.child_border = xdraw::color{ 220, 223, 228, 30 };
+		style.rounding = 14.0f;
+		style.window_bg = xdraw::color{ 9, 11, 10, 248 };
+		style.child_bg = xdraw::color{ 21, 27, 22, 240 };
+		style.child_border = xdraw::color{ 41, 53, 42, 255 };
 		style.border_thickness = 1.0f;
-		style.item_spacing_x = 10.0f;
-		style.item_spacing_y = 9.0f;
+		style.item_spacing_x = 12.0f;
+		style.item_spacing_y = 11.0f;
 		style.window_bottom_reserve = 0.0f;
-		style.checkbox_size = 16.0f;
-		style.checkbox_rounding = 5.0f;
-		style.checkbox_bg = xdraw::color{ 28, 30, 33, 235 };
-		style.checkbox_border = xdraw::color{ 104, 108, 115, 190 };
+		style.checkbox_size = 19.0f;
+		style.checkbox_rounding = 6.0f;
+		style.checkbox_bg = xdraw::color{ 27, 36, 28, 245 };
+		style.checkbox_border = xdraw::color{ 41, 53, 42, 255 };
 		style.checkbox_mark = tokens::col_accent;
-		style.checkbox_mark_icon = xdraw::color{ 18, 19, 21, 255 };
-		style.slider_h = 5.0f;
-		style.slider_track = xdraw::color{ 55, 58, 63, 235 };
+		style.checkbox_mark_icon = xdraw::color{ 9, 11, 10, 255 };
+		style.slider_h = 6.0f;
+		style.slider_track = xdraw::color{ 27, 36, 28, 245 };
 		style.slider_fill = tokens::col_accent;
-		style.button_bg = xdraw::color{ 31, 33, 37, 220 };
-		style.button_border = xdraw::color{ 105, 109, 116, 135 };
-		style.button_hovered = xdraw::color{ 48, 51, 56, 240 };
+		style.button_bg = xdraw::color{ 27, 36, 28, 245 };
+		style.button_border = xdraw::color{ 41, 53, 42, 255 };
+		style.button_hovered = xdraw::color{ 139, 234, 36, 255 }; // #8BEA24
 		style.button_active = tokens::col_accent;
-		style.button_rounding = 8.0f;
+		style.button_rounding = 10.0f;
 		style.keybind_bg = style.button_bg;
 		style.keybind_border = style.button_border;
 		style.keybind_waiting = tokens::col_accent;
-		style.combo_bg = xdraw::color{ 25, 27, 30, 238 };
-		style.combo_border = xdraw::color{ 91, 95, 102, 190 };
+		style.combo_bg = xdraw::color{ 21, 27, 22, 248 };
+		style.combo_border = xdraw::color{ 41, 53, 42, 255 };
 		style.combo_arrow = tokens::col_text_dim;
-		style.combo_hovered = xdraw::color{ 43, 46, 51, 245 };
-		style.combo_popup_bg = xdraw::color{ 17, 18, 21, 250 };
-		style.combo_popup_border = xdraw::color{ 105, 109, 116, 180 };
+		style.combo_hovered = xdraw::color{ 27, 36, 28, 248 };
+		style.combo_popup_bg = xdraw::color{ 16, 20, 17, 252 }; // #101411
+		style.combo_popup_border = xdraw::color{ 41, 53, 42, 255 };
 		style.combo_popup_item_hovered = tokens::col_card;
-		style.combo_popup_item_selected = tokens::col_accent.alpha( 42 );
+		style.combo_popup_item_selected = tokens::col_accent.alpha( 56 );
 		style.popup_bg = style.combo_popup_bg;
 		style.popup_border = style.combo_popup_border;
-		style.picker_bg = xdraw::color{ 22, 24, 27, 245 };
+		style.picker_bg = xdraw::color{ 21, 27, 22, 248 };
 		style.picker_border = style.combo_popup_border;
 		style.picker_popup_bg = style.combo_popup_bg;
 		style.picker_popup_border = style.combo_popup_border;
-		style.swatch_w = 22.0f;
-		style.swatch_h = 14.0f;
-		style.color_swatch_rounding = 5.0f;
-		style.text_input_bg = xdraw::color{ 24, 26, 29, 238 };
-		style.text_input_border = xdraw::color{ 91, 95, 102, 190 };
-		style.separator = xdraw::color{ 210, 214, 220, 28 };
+		style.swatch_w = 28.0f;
+		style.swatch_h = 18.0f;
+		style.color_swatch_rounding = 6.0f;
+		style.text_input_bg = xdraw::color{ 21, 27, 22, 248 };
+		style.text_input_border = xdraw::color{ 41, 53, 42, 255 };
+		style.separator = xdraw::color{ 41, 53, 42, 255 };
+		style.keybind_w = 96.0f;
+		style.keybind_h = 26.0f;
+		style.keybind_rounding = 8.0f;
+		style.combo_h = 28.0f;
+		style.combo_item_h = 26.0f;
+		style.combo_rounding = 9.0f;
+		style.popup_rounding = 12.0f;
+		style.combo_popup_rounding = 12.0f;
+		style.picker_popup_rounding = 12.0f;
+		style.text_input_h = 28.0f;
+		style.text_input_rounding = 9.0f;
+		style.slider_rounding = 3.0f;
+		style.window_pad_x = 14.0f;
+		style.window_pad_y = 14.0f;
+		style.frame_pad_x = 10.0f;
+		style.frame_pad_y = 6.0f;
+		style.window_border = xdraw::color{ 41, 53, 42, 255 };
 		style.text = tokens::col_text;
 		style.text_dim = tokens::col_text_dim;
 		style.accent = tokens::col_accent;
