@@ -175,8 +175,6 @@ namespace rendering {
                 {
                         if ( !s || s->name.empty( ) )
                                 continue;
-                        if ( !s->bind )
-                                continue;
 
                         search_entry e{};
                         e.name = s->name;
