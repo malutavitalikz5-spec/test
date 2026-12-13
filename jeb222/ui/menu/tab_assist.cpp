@@ -48,6 +48,7 @@ namespace rendering {
 
                         xui::slider_float( "fov", wg.fov, 0.5f, 30.0f, "%.1f°" );
                         xui::slider_int( "smooth", wg.smooth, 0, 100, "%d" );
+                        xui::slider_int( "multipoint", wg.multipoint, 0, 4, "%d" );
                         xui::multicombo( "hitboxes", wg.hitbox_groups, settings::combat::legitbot::k_hitbox_group_names, detail::hitbox_group_count );
 
                         xui::checkbox( "humanization", wg.humanize );

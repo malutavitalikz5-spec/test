@@ -274,6 +274,7 @@ namespace features::combat {
 	legit::target_result legit::find_target( const math::vector3& shoot_position, const math::vector3& view_angles, const settings::combat::legitbot::weapon_group& config, const systems::local::snapshot& local ) const
 	{
 		target_result best{};
+		float best_eff_fov{ 999.0f };
 
 		if ( config.humanize.value && config.target_switch_delay.value > 0 )
 		{
@@ -346,9 +347,13 @@ namespace features::combat {
 				const auto fov = math::helpers::angle_distance( view_angles, aim );
 
 				const auto score = ( 180.0f - fov ) * 1000.0f + point.damage;
-				const auto is_better = !best.has_target( ) ||
-					fov < best.fov - 0.001f ||
-					( std::fabsf( fov - best.fov ) <= 0.001f && point.damage > best.best_point.damage );
+				// Stick to the current target and prefer visible points:
+								// effective fov is discounted so a rival must be
+								// clearly closer to steal the lock (no flicker).
+								const auto eff_fov = fov * ( point.visible ? 0.9f : 1.0f ) * ( pawn == this->m_last_target_pawn ? 0.7f : 1.0f );
+								const auto is_better = !best.has_target( ) ||
+					eff_fov < best_eff_fov - 0.001f ||
+					( std::fabsf( eff_fov - best_eff_fov ) <= 0.001f && point.damage > best.best_point.damage );
 
 				if ( is_better )
 				{
@@ -356,6 +361,7 @@ namespace features::combat {
 					best.aim_angle = aim;
 					best.hitchance = 1.0f;
 					best.score = score;
+					best_eff_fov = eff_fov;
 					best.fov = fov;
 					best.health = health;
 					best.record = record;
@@ -405,70 +411,110 @@ namespace features::combat {
 			}
 
 			const auto local_center = ( hb.mins + hb.maxs ) * 0.5f;
-			const auto point = bone.rotation.rotate_vector( local_center ) + bone.position;
-			const auto aim = math::helpers::calculate_angle( shoot_position, point );
-			const auto fov = math::helpers::angle_distance( view_angles, aim );
-			if ( fov > config.fov.value )
-			{
-				continue;
-			}
+			const auto extents = ( hb.maxs - hb.mins ) * 0.5f;
 
-			if ( config.check_smoke.value && is_line_through_smoke( shoot_position, point ) )
-			{
-				continue;
-			}
-
-			shared::penetration::result pen{};
-			if ( !g_shared.pen( ).run( shoot_position, point, pen_ctx, local.pawn, local.team, pen ) )
-			{
-				continue;
-			}
-
-			// The ray can intersect a different hitbox first (overlapping neck,
-			// chest and head capsules). Do not count it unless that actual bone
-			// is selected; otherwise a body-only selection can silently become head-only.
-			const systems::hitboxes::entry* actual_hb{ nullptr };
-			for ( const auto& entry : pen_ctx.hitboxes )
-			{
-				if ( entry.index == pen.hitbox )
+			// Multipoint: centre first, then scaled offsets inside the real
+			// hitbox. First point of this hitbox that passes wins, which
+			// keeps the penetration cost bounded to one extra ray per
+			// blocked centre instead of a full grid scan.
+			std::array<math::vector3, 13> candidates{};
+			auto candidate_count = 1;
+			candidates[ 0 ] = local_center;
+			if ( config.multipoint.value > 0 )
 				{
-					actual_hb = &entry;
-					break;
+					const auto axial = 0.65f;
+					candidates[ candidate_count++ ] = local_center + math::vector3{ extents.x * axial, 0.0f, 0.0f };
+					candidates[ candidate_count++ ] = local_center + math::vector3{ -extents.x * axial, 0.0f, 0.0f };
+					candidates[ candidate_count++ ] = local_center + math::vector3{ 0.0f, extents.y * axial, 0.0f };
+					candidates[ candidate_count++ ] = local_center + math::vector3{ 0.0f, -extents.y * axial, 0.0f };
+					candidates[ candidate_count++ ] = local_center + math::vector3{ 0.0f, 0.0f, extents.z * axial };
+					candidates[ candidate_count++ ] = local_center + math::vector3{ 0.0f, 0.0f, -extents.z * axial };
 				}
-			}
-			
-			const auto actual_bone = actual_hb ? settings::combat::legitbot::hitbox_group_index( actual_hb->bone ) : -1;
-			if ( actual_bone < 0 || !config.hitbox_groups.values[ actual_bone ] )
-			{
-				continue;
-			}
+			if ( config.multipoint.value > 1 )
+				{
+					const auto diag = 0.45f;
+					candidates[ candidate_count++ ] = local_center + math::vector3{ extents.x * diag, extents.y * diag, 0.0f };
+					candidates[ candidate_count++ ] = local_center + math::vector3{ -extents.x * diag, extents.y * diag, 0.0f };
+					candidates[ candidate_count++ ] = local_center + math::vector3{ extents.x * diag, -extents.y * diag, 0.0f };
+					candidates[ candidate_count++ ] = local_center + math::vector3{ -extents.x * diag, -extents.y * diag, 0.0f };
+				}
+			if ( config.multipoint.value > 2 )
+				{
+					const auto diag = 0.45f;
+					candidates[ candidate_count++ ] = local_center + math::vector3{ extents.x * diag, 0.0f, extents.z * diag };
+					candidates[ candidate_count++ ] = local_center + math::vector3{ -extents.x * diag, 0.0f, extents.z * diag };
+				}
 
-			const auto visible = !pen.penetrated;
-			if ( !visible && !config.autowall.value )
+			for ( auto c_idx = 0; c_idx < candidate_count; ++c_idx )
 			{
-				continue;
-			}
+				const auto point = bone.rotation.rotate_vector( candidates[ c_idx ] ) + bone.position;
+				const auto aim = math::helpers::calculate_angle( shoot_position, point );
+				const auto fov = math::helpers::angle_distance( view_angles, aim );
+				if ( fov > config.fov.value )
+					{
+						continue;
+					}
 
-			if ( !visible && pen.damage < static_cast< float >( config.min_damage.value ) )
-			{
-				continue;
-			}
+				if ( config.check_smoke.value && is_line_through_smoke( shoot_position, point ) )
+					{
+						continue;
+					}
 
-			const auto is_better = !best.valid ||
-				fov < best.fov - 0.001f ||
-				( std::fabsf( fov - best.fov ) <= 0.001f && pen.damage > best.damage );
-			if ( is_better )
-			{
-				best.position = point;
-				best.damage = pen.damage;
-				best.fov = fov;
-				best.hitgroup = pen.hitgroup;
-				best.hitbox = hb;
-				best.cfg_index = static_cast< std::size_t >( actual_bone );
-				best.bone_index = hb.bone;
-				best.visible = visible;
-				best.is_center = true;
-				best.valid = true;
+				shared::penetration::result pen{};
+				if ( !g_shared.pen( ).run( shoot_position, point, pen_ctx, local.pawn, local.team, pen ) )
+					{
+						continue;
+					}
+
+				// The ray can intersect a different hitbox first (overlapping neck,
+				// chest and head capsules). Do not count it unless that actual bone
+				// is selected; otherwise a body-only selection can silently become head-only.
+				const systems::hitboxes::entry* actual_hb{ nullptr };
+				for ( const auto& entry : pen_ctx.hitboxes )
+					{
+						if ( entry.index == pen.hitbox )
+							{
+								actual_hb = &entry;
+								break;
+							}
+					}
+
+				const auto actual_bone = actual_hb ? settings::combat::legitbot::hitbox_group_index( actual_hb->bone ) : -1;
+				if ( actual_bone < 0 || !config.hitbox_groups.values[ actual_bone ] )
+					{
+						continue;
+					}
+
+				const auto visible = !pen.penetrated;
+				if ( !visible && !config.autowall.value )
+					{
+						continue;
+					}
+
+				if ( !visible && pen.damage < static_cast< float >( config.min_damage.value ) )
+					{
+						continue;
+					}
+
+				const auto is_better = !best.valid ||
+					fov < best.fov - 0.001f ||
+					( std::fabsf( fov - best.fov ) <= 0.001f && pen.damage > best.damage );
+				if ( is_better )
+					{
+						best.position = point;
+						best.damage = pen.damage;
+						best.fov = fov;
+						best.hitgroup = pen.hitgroup;
+						best.hitbox = hb;
+						best.cfg_index = static_cast< std::size_t >( actual_bone );
+						best.bone_index = hb.bone;
+						best.visible = visible;
+						best.is_center = c_idx == 0;
+						best.valid = true;
+					}
+
+				// first usable point of this hitbox is enough
+				break;
 			}
 		}
 

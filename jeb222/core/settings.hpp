@@ -164,6 +164,7 @@ namespace settings {
 				xui::setting aimbot{ false, { VK_XBUTTON2, xui::bind_mode::hold_on }, "aimbot", "legitbot" };
 				config::val<float> fov{ 5.0f };
 				config::val<int> smooth{ 5 };
+				config::val<int> multipoint{ 1 };
 				config::bools<legitbot::k_hitbox_group_count> hitbox_groups{ { true, true, true, true, true, true, true, true, true } };
 
 				xui::setting rcs{ true, {}, "recoil control", "legitbot" };
@@ -232,6 +233,7 @@ namespace settings {
 
 					this->fov.reg( s, "fov" );
 					this->smooth.reg( s, "smooth" );
+									this->multipoint.reg( s, "multipoint" );
 					this->hitbox_groups.reg( s, "hitbox groups v2" );
 					this->rcs_min.reg( s, "rcs min" );
 					this->rcs_max.reg( s, "rcs max" );
