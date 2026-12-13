@@ -441,7 +441,7 @@ namespace settings {
 					box( ) = default;
 
 					explicit box( const std::string& prefix )
-						: enabled{ false, {}, "bounding box", prefix + " box" }
+						: enabled{ true, {}, "bounding box", prefix + " box" }
 						, fill{ true, {}, "fill", prefix + " box" }
 						, outline{ true, {}, "outline", prefix + " box" }
 					{
@@ -467,7 +467,7 @@ namespace settings {
 					skeleton( ) = default;
 
 					explicit skeleton( const std::string& prefix )
-						: enabled{ false, {}, "skeleton", prefix + " skeleton" }
+						: enabled{ true, {}, "skeleton", prefix + " skeleton" }
 					{
 						const auto cat = prefix + " skeleton";
 						this->type.reg( cat, "mode" );
@@ -701,7 +701,7 @@ namespace settings {
 			{
 				chams_config enemy
 				{
-					.enabled = { false, {}, "chams", "chams enemy" },
+					.enabled = { true, {}, "chams", "chams enemy" },
 					.primary = {.enabled = { true, {}, "primary layer", "chams enemy" }, .color = { { 173, 192, 255, 150 }, "chams enemy", "primary color" }, .material = { cham_ids::flat, "chams enemy", "primary material" } },
 					.secondary = {.enabled = { true, {}, "secondary layer", "chams enemy" }, .color = { { 255, 208, 243, 118 }, "chams enemy", "secondary color" }, .material = { cham_ids::flat_ignorez, "chams enemy", "secondary material" } }
 				};

@@ -483,7 +483,7 @@ namespace {
 		{
 			if ( !systems::materials::initialize( ) )
 			{
-				INIT_FAIL( "failed to initialize materials system." );
+				logging::console::print( xs( "materials system unavailable at init, chams will retry lazily" ) );
 			}
 
 			if ( !systems::events::initialize( ) )

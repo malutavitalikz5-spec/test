@@ -1283,7 +1283,20 @@ namespace systems {
 		const auto index = static_cast< std::size_t >( id );
 		if ( index >= m_loaded.size( ) || !m_loaded[ index ] )
 		{
-			return m_loaded[ static_cast< std::size_t >( settings::esp::cham_ids::flat ) ];
+			// Materials may have failed to load at init time (module not ready):
+			// retry once instead of returning a null material forever, which
+			// silently disables every cham layer.
+			static std::atomic_bool s_retrying{ false };
+			if ( !s_retrying.exchange( true ) )
+			{
+				initialize( );
+				s_retrying.store( false );
+			}
+			if ( index < m_loaded.size( ) && m_loaded[ index ] )
+			{
+				return m_loaded[ index ];
+			}
+			return index < m_loaded.size( ) ? m_loaded[ static_cast< std::size_t >( settings::esp::cham_ids::flat ) ] : 0;
 		}
 
 		return m_loaded[ index ];
@@ -1559,31 +1572,32 @@ namespace systems {
 
 	void materials::set_material_vec3( std::uintptr_t mat, const char* param_name, float x, float y, float z )
 	{
-		if ( !mat || !param_name )
+		if ( !mat || !param_name || !memory::is_valid_address( mat ) )
 		{
 			return;
 		}
 
-		const auto kv_count = *reinterpret_cast< const int* >( mat + 0x18 );
-		const auto kv_array = *reinterpret_cast< const std::uintptr_t* >( mat + 0x20 );
-		if ( !kv_array || kv_count <= 0 || kv_count > 1024 )
+		const auto kv_count = memory::safe_read<int>( mat + 0x18 );
+		const auto kv_array = memory::safe_read<std::uintptr_t>( mat + 0x20 );
+		if ( !kv_array || !*kv_array || !kv_count || *kv_count <= 0 || *kv_count > 1024 )
 		{
 			return;
 		}
 
-		for ( auto i = 0; i < kv_count; ++i )
+		for ( auto i = 0; i < *kv_count; ++i )
 		{
-			const auto entry = kv_array + static_cast< std::uintptr_t >( i ) * 0x40;
-			const auto name = *reinterpret_cast< const char** >( entry + 0x28 );
+			const auto entry = *kv_array + static_cast< std::uintptr_t >( i ) * 0x40;
+			const auto name_ptr = memory::safe_read<const char*>( entry + 0x28 );
+			const auto name = name_ptr ? *name_ptr : nullptr;
 
-			if ( !name || std::strcmp( name, param_name ) != 0 )
+			if ( !name || !memory::is_valid_address( reinterpret_cast<std::uintptr_t>( name ) ) || std::strcmp( name, param_name ) != 0 )
 			{
 				continue;
 			}
 
-			*reinterpret_cast< float* >( entry + 0x00 ) = x;
-			*reinterpret_cast< float* >( entry + 0x04 ) = y;
-			*reinterpret_cast< float* >( entry + 0x08 ) = z;
+			(void) memory::safe_write<float>( entry + 0x00, x );
+			(void) memory::safe_write<float>( entry + 0x04, y );
+			(void) memory::safe_write<float>( entry + 0x08, z );
 			return;
 		}
 	}
