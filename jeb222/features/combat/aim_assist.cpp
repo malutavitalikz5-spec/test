@@ -367,6 +367,14 @@ namespace features::combat {
 					best.record = record;
 					best.best_point = point;
 				}
+				// Records are newest-first: once this pawn yielded a valid point,
+				// older records must not override it. Aiming where a moving enemy
+				// was ticks ago is the classic legit miss; older records are only
+				// a fallback when the newest record is blocked or invalid.
+				if ( point.valid )
+				{
+					break;
+				}
 			}
 		}
 
@@ -496,9 +504,14 @@ namespace features::combat {
 						continue;
 					}
 
+				// Centre points get a 1 degree head start: a multipoint near the
+				// capsule edge may sit closer to the crosshair, but aiming at the
+				// edge throws away hitbox margin and misses on any movement.
+				const auto cand_key = fov - ( c_idx == 0 ? 1.0f : 0.0f );
+				const auto best_key = best.fov - ( best.is_center ? 1.0f : 0.0f );
 				const auto is_better = !best.valid ||
-					fov < best.fov - 0.001f ||
-					( std::fabsf( fov - best.fov ) <= 0.001f && pen.damage > best.damage );
+					cand_key < best_key - 0.001f ||
+					( std::fabsf( cand_key - best_key ) <= 0.001f && pen.damage > best.damage );
 				if ( is_better )
 					{
 						best.position = point;

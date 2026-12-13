@@ -192,7 +192,7 @@ namespace settings {
 
 				xui::setting humanize{ true, {}, "humanization", "legitbot" };
 				config::val<int> curve_type{ 0 };
-				config::val<int> curve_strength{ 25 };
+				config::val<int> curve_strength{ 10 };
 				config::val<int> speed_variance{ 15 };
 				config::val<int> reaction_delay{ 40 };
 				config::val<int> target_switch_delay{ 80 };
