@@ -1556,7 +1556,7 @@ namespace settings {
 		} m_autobuy{};
 
 		xui::setting preserve_killfeed{ true, {}, "preserve killfeed", "misc" };
-		xui::setting auto_accept{ true, {}, "auto accept", "misc" };
+		xui::setting auto_accept{ false, {}, "auto accept", "misc" };
 		xui::setting reveal_radar{ true, {}, "reveal radar", "misc" };
 		xui::setting reveal_money{ true, {}, "reveal money", "misc" };
 		xui::setting unlock_loadout{ true, {}, "unlock loadout", "misc" };

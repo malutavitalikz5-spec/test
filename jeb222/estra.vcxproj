@@ -192,7 +192,7 @@
     <ClCompile Include="ui\postprocess.cpp" />
     <ClCompile Include="ui\font_atlas.cpp" />
     <ClCompile Include="ui\menu\tab_profiles.cpp" />
-    <ClCompile Include="ui\menu\shell.cpp" />
+    <ClCompile Include="ui\menu\venom_shell.cpp" />
     <ClCompile Include="ui\menu\tab_assist.cpp" />
     <ClCompile Include="ui\menu\tab_tweaks.cpp" />
     <ClCompile Include="ui\menu\tab_actors.cpp" />
@@ -270,6 +270,7 @@
     <ClInclude Include="features\world\atmosphere.hpp" />
     <ClInclude Include="game\hooks.hpp" />
     <ClInclude Include="ui\render_mgr.hpp" />
+    <ClInclude Include="ui\menu\venom_menu.hpp" />
     <ClInclude Include="ui\assets\fonts\inter.hpp" />
     <ClInclude Include="ui\assets\fonts\pixel7.hpp" />
     <ClInclude Include="ui\assets\particles\effects.hpp" />
