@@ -2785,7 +2785,7 @@ namespace xui {
 									const float chip_h = 16.0f;
 									const auto cr = rect{ sr.right( ) - chip_w - 6.0f, cy - chip_h * 0.5f, chip_w, chip_h };
 
-									auto chip_bg = this->m_listening ? xdraw::color{ 181, 255, 50, static_cast< std::uint8_t >( 120 + 100 * std::sin( this->m_listen_pulse ) ) } : xdraw::color{ 21, 27, 22, 44, static_cast< std::uint8_t >( 240 * sub_alpha ) };
+									auto chip_bg = this->m_listening ? xdraw::color{ 181, 255, 50, static_cast< std::uint8_t >( 120 + 100 * std::sin( this->m_listen_pulse ) ) } : xdraw::color{ 21, 27, 22, static_cast< std::uint8_t >( 240 * sub_alpha ) };
 									dl.rect_filled( cr.x, cr.y, cr.w, cr.h, chip_bg, xdraw::corner_radius{ 4.0f } );
 									dl.rect( cr.x, cr.y, cr.w, cr.h, xdraw::color{ 41, 53, 42, static_cast< std::uint8_t >( 220 * sub_alpha ) }, xdraw::corner_radius{ 4.0f } );
 									dl.text( cr.x + ( cr.w - kw ) * 0.5f, cr.y + ( cr.h - kh ) * 0.5f, k_str, xdraw::color{ 255, 255, 255, static_cast< std::uint8_t >( 255 * sub_alpha ) } );
@@ -2801,7 +2801,7 @@ namespace xui {
 									const float pill_h = 16.0f;
 									const auto pr = rect{ sr.right( ) - pill_w - 22.0f, cy - pill_h * 0.5f, pill_w, pill_h };
 
-									dl.rect_filled( pr.x, pr.y, pr.w, pr.h, xdraw::color{ 21, 27, 22, 44, static_cast< std::uint8_t >( 240 * sub_alpha ) }, xdraw::corner_radius{ 4.0f } );
+									dl.rect_filled( pr.x, pr.y, pr.w, pr.h, xdraw::color{ 21, 27, 22, static_cast< std::uint8_t >( 240 * sub_alpha ) }, xdraw::corner_radius{ 4.0f } );
 									dl.rect( pr.x, pr.y, pr.w, pr.h, xdraw::color{ 41, 53, 42, static_cast< std::uint8_t >( 220 * sub_alpha ) }, xdraw::corner_radius{ 4.0f } );
 									dl.circle_filled( pr.x + 5.0f, cy, 2.5f, xdraw::color{ 240, 242, 248, static_cast< std::uint8_t >( 255 * sub_alpha ) } );
 									dl.text( pr.x + 10.0f, pr.y + ( pr.h - mh ) * 0.5f, m_str, xdraw::color{ 240, 242, 248, static_cast< std::uint8_t >( 255 * sub_alpha ) } );
