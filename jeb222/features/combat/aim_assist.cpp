@@ -488,10 +488,17 @@ namespace features::combat {
 					}
 
 				const auto actual_bone = actual_hb ? settings::combat::legitbot::hitbox_group_index( actual_hb->bone ) : -1;
-				if ( actual_bone < 0 || !config.hitbox_groups.values[ actual_bone ] )
-					{
-						continue;
-					}
+				// Head/neck/chest capsules overlap: a ray to a neck centre point usually
+				// enters the head capsule first. The shot still lands on the aimed point,
+				// so within this upper chain the requested group is what counts; outside
+				// it the actual first-hit group must be selected (no silent head-only).
+				const auto in_upper_chain = []( int g ) { return g >= 0 && g <= 2; };
+				if ( actual_bone < 0 ||
+					( !config.hitbox_groups.values[ actual_bone ] &&
+					  !( in_upper_chain( requested_bone ) && in_upper_chain( actual_bone ) ) ) )
+				{
+					continue;
+				}
 
 				const auto visible = !pen.penetrated;
 				if ( !visible && !config.autowall.value )
