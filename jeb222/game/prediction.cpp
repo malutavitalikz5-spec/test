@@ -225,9 +225,15 @@ namespace systems {
 		guard.save<math::vector3>( local.pawn + SCHEMA( "C_CSPlayerPawn", "m_angStashedShootAngles"_hash ) );
 		guard.save<math::vector3>( local.pawn + SCHEMA( "C_CSPlayerPawn", "m_vecStashedGrenadeThrowPosition"_hash ) );
 		guard.save<math::vector3>( local.pawn + SCHEMA( "C_CSPlayerPawn", "m_vecStashedVelocity"_hash ) );
-		guard.save_raw( local.pawn + SCHEMA( "C_CSPlayerPawn", "m_angShootAngleHistory"_hash ), sizeof( math::vector3 ) * 2 );
-		guard.save_raw( local.pawn + SCHEMA( "C_CSPlayerPawn", "m_vecThrowPositionHistory"_hash ), sizeof( math::vector3 ) * 2 );
-		guard.save_raw( local.pawn + SCHEMA( "C_CSPlayerPawn", "m_vecVelocityHistory"_hash ), sizeof( math::vector3 ) * 2 );
+		// field removed in current dump: offset 0 would snapshot object start (vtable); skip unless resolved
+		if ( const auto off_dead = SCHEMA( "C_CSPlayerPawn", "m_angShootAngleHistory"_hash ); off_dead )
+			guard.save_raw( local.pawn + off_dead, sizeof( math::vector3 ) * 2 );
+		// field removed in current dump: offset 0 would snapshot object start (vtable); skip unless resolved
+		if ( const auto off_dead = SCHEMA( "C_CSPlayerPawn", "m_vecThrowPositionHistory"_hash ); off_dead )
+			guard.save_raw( local.pawn + off_dead, sizeof( math::vector3 ) * 2 );
+		// field removed in current dump: offset 0 would snapshot object start (vtable); skip unless resolved
+		if ( const auto off_dead = SCHEMA( "C_CSPlayerPawn", "m_vecVelocityHistory"_hash ); off_dead )
+			guard.save_raw( local.pawn + off_dead, sizeof( math::vector3 ) * 2 );
 
 		guard.save<math::vector3>( local.pawn + SCHEMA( "C_BaseModelEntity", "m_vecViewOffset"_hash ) );
 
@@ -284,7 +290,9 @@ namespace systems {
 		guard.save<math::vector3>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_vecUp"_hash ) );
 		guard.save<int>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_nGameCodeHasMovedPlayerAfterCommand"_hash ) );
 		guard.save<float>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_fStashGrenadeParameterWhen"_hash ) );
-		guard.save<std::uintptr_t>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_nButtonDownMaskPrev"_hash ) );
+		// field removed in current dump: offset 0 would snapshot object start (vtable); skip unless resolved
+		if ( const auto off_dead = SCHEMA( "CCSPlayer_MovementServices", "m_nButtonDownMaskPrev"_hash ); off_dead )
+			guard.save<std::uintptr_t>( movement_services + off_dead );
 		guard.save<float>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_flHeightAtJumpStart"_hash ) );
 		guard.save<float>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_flMaxJumpHeightThisJump"_hash ) );
 		guard.save<float>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_flMaxJumpHeightLastJump"_hash ) );
@@ -299,8 +307,12 @@ namespace systems {
 		guard.save<int>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_nLastJumpTick"_hash ) );
 		guard.save<float>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_flLastJumpFrac"_hash ) );
 		guard.save<float>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_flLastJumpVelocityZ"_hash ) );
-		guard.save<float>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_gtLastTimeOnStaticWorldGround"_hash ) );
-		guard.save<float>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_gtLastTimeInAir"_hash ) );
+		// field removed in current dump: offset 0 would snapshot object start (vtable); skip unless resolved
+		if ( const auto off_dead = SCHEMA( "CCSPlayer_MovementServices", "m_gtLastTimeOnStaticWorldGround"_hash ); off_dead )
+			guard.save<float>( movement_services + off_dead );
+		// field removed in current dump: offset 0 would snapshot object start (vtable); skip unless resolved
+		if ( const auto off_dead = SCHEMA( "CCSPlayer_MovementServices", "m_gtLastTimeInAir"_hash ); off_dead )
+			guard.save<float>( movement_services + off_dead );
 		guard.save_raw( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_LegacyJump"_hash ), 24 );
 		guard.save_raw( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_ModernJump"_hash ), 56 );
 		guard.save<bool>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_bUseFrictionStashedSpeed"_hash ) );
@@ -529,9 +541,15 @@ namespace systems {
 		guard.save<math::vector3>( local.pawn + SCHEMA( "C_CSPlayerPawn", "m_angStashedShootAngles"_hash ) );
 		guard.save<math::vector3>( local.pawn + SCHEMA( "C_CSPlayerPawn", "m_vecStashedGrenadeThrowPosition"_hash ) );
 		guard.save<math::vector3>( local.pawn + SCHEMA( "C_CSPlayerPawn", "m_vecStashedVelocity"_hash ) );
-		guard.save_raw( local.pawn + SCHEMA( "C_CSPlayerPawn", "m_angShootAngleHistory"_hash ), sizeof( math::vector3 ) * 2 );
-		guard.save_raw( local.pawn + SCHEMA( "C_CSPlayerPawn", "m_vecThrowPositionHistory"_hash ), sizeof( math::vector3 ) * 2 );
-		guard.save_raw( local.pawn + SCHEMA( "C_CSPlayerPawn", "m_vecVelocityHistory"_hash ), sizeof( math::vector3 ) * 2 );
+		// field removed in current dump: offset 0 would snapshot object start (vtable); skip unless resolved
+		if ( const auto off_dead = SCHEMA( "C_CSPlayerPawn", "m_angShootAngleHistory"_hash ); off_dead )
+			guard.save_raw( local.pawn + off_dead, sizeof( math::vector3 ) * 2 );
+		// field removed in current dump: offset 0 would snapshot object start (vtable); skip unless resolved
+		if ( const auto off_dead = SCHEMA( "C_CSPlayerPawn", "m_vecThrowPositionHistory"_hash ); off_dead )
+			guard.save_raw( local.pawn + off_dead, sizeof( math::vector3 ) * 2 );
+		// field removed in current dump: offset 0 would snapshot object start (vtable); skip unless resolved
+		if ( const auto off_dead = SCHEMA( "C_CSPlayerPawn", "m_vecVelocityHistory"_hash ); off_dead )
+			guard.save_raw( local.pawn + off_dead, sizeof( math::vector3 ) * 2 );
 
 		guard.save<math::vector3>( local.pawn + SCHEMA( "C_BaseModelEntity", "m_vecViewOffset"_hash ) );
 
@@ -588,7 +606,9 @@ namespace systems {
 		guard.save<math::vector3>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_vecUp"_hash ) );
 		guard.save<int>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_nGameCodeHasMovedPlayerAfterCommand"_hash ) );
 		guard.save<float>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_fStashGrenadeParameterWhen"_hash ) );
-		guard.save<std::uintptr_t>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_nButtonDownMaskPrev"_hash ) );
+		// field removed in current dump: offset 0 would snapshot object start (vtable); skip unless resolved
+		if ( const auto off_dead = SCHEMA( "CCSPlayer_MovementServices", "m_nButtonDownMaskPrev"_hash ); off_dead )
+			guard.save<std::uintptr_t>( movement_services + off_dead );
 		guard.save<float>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_flHeightAtJumpStart"_hash ) );
 		guard.save<float>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_flMaxJumpHeightThisJump"_hash ) );
 		guard.save<float>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_flMaxJumpHeightLastJump"_hash ) );
@@ -603,8 +623,12 @@ namespace systems {
 		guard.save<int>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_nLastJumpTick"_hash ) );
 		guard.save<float>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_flLastJumpFrac"_hash ) );
 		guard.save<float>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_flLastJumpVelocityZ"_hash ) );
-		guard.save<float>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_gtLastTimeOnStaticWorldGround"_hash ) );
-		guard.save<float>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_gtLastTimeInAir"_hash ) );
+		// field removed in current dump: offset 0 would snapshot object start (vtable); skip unless resolved
+		if ( const auto off_dead = SCHEMA( "CCSPlayer_MovementServices", "m_gtLastTimeOnStaticWorldGround"_hash ); off_dead )
+			guard.save<float>( movement_services + off_dead );
+		// field removed in current dump: offset 0 would snapshot object start (vtable); skip unless resolved
+		if ( const auto off_dead = SCHEMA( "CCSPlayer_MovementServices", "m_gtLastTimeInAir"_hash ); off_dead )
+			guard.save<float>( movement_services + off_dead );
 		guard.save_raw( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_LegacyJump"_hash ), 24 );
 		guard.save_raw( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_ModernJump"_hash ), 56 );
 		guard.save<bool>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_bUseFrictionStashedSpeed"_hash ) );

@@ -1086,7 +1086,7 @@ namespace features::combat {
 	{
 		const auto max_speed_base = memory::read<float>( movement_services + SCHEMA( "CPlayer_MovementServices", "m_flMaxspeed"_hash ) );
 		const auto is_ducked = ( flags & 4 ) != 0;
-		const auto ducking_state = memory::read<bool>( movement_services + SCHEMA( "CPlayer_MovementServices", "m_bDucking"_hash ) );
+		const auto ducking_state = memory::read<bool>( movement_services + SCHEMA( "CCSPlayer_MovementServices", "m_bDucking"_hash ) );
 		const auto is_scoped = g_shared.ctx( ).is_scoped;
 		const auto is_ducking = is_ducked || ducking_state;
 		const auto v19 = std::fmaxf( 250.0f, max_speed_base );

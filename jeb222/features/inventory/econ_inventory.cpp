@@ -951,8 +951,9 @@ namespace features::changer {
 				}
 			}
 
-			const auto vm_services = memory::safe_read<std::uintptr_t>( pawn + SCHEMA( "C_BasePlayerPawn", "m_pViewModelServices"_hash ) ).value_or( 0 );
-			if ( vm_services )
+			const auto vm_services_off = SCHEMA( "C_BasePlayerPawn", "m_pViewModelServices"_hash );
+			const auto vm_services = vm_services_off ? memory::safe_read<std::uintptr_t>( pawn + vm_services_off ).value_or( 0 ) : std::uintptr_t{ 0 };
+			if ( vm_services && SCHEMA( "CPlayer_ViewModelServices", "m_hViewModel"_hash ) )
 			{
 				const auto vm_handle = memory::safe_read<std::uint32_t>( vm_services + SCHEMA( "CPlayer_ViewModelServices", "m_hViewModel"_hash ) ).value_or( 0 );
 				if ( vm_handle && vm_handle != 0xFFFFFFFF )
