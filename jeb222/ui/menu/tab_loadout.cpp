@@ -3142,7 +3142,7 @@ namespace rendering {
 		constexpr float grid_y0 = 42.0f;
 		constexpr float row_pitch = 74.0f;
 		constexpr float card_h = 64.0f;
-		const float loadout_offset_x = std::max( 0.0f, ( this->m_body_w - 650.0f ) * 0.5f );
+		const float loadout_offset_x = std::max( 0.0f, ( this->m_body_w - 477.0f ) * 0.5f );
 		constexpr float left_card_x = 25.0f;
 		constexpr float left_card_w = 66.0f;
 
@@ -3265,7 +3265,7 @@ namespace rendering {
 		constexpr float side_button_size = 30.0f;
 		constexpr float side_button_gap = 6.0f;
 		const float start_pills_x = wx + loadout_offset_x + left_card_x;
-		const float pill_y = wy + 5.0f;
+		const float pill_y = wy + 4.0f;
 
 		const auto t_rect = xui::rect{ start_pills_x, pill_y, side_button_size, side_button_size };
 		const auto ct_rect = xui::rect{ start_pills_x + side_button_size + side_button_gap, pill_y, side_button_size, side_button_size };
@@ -3310,7 +3310,7 @@ namespace rendering {
 		draw_side_button( t_rect, current_side == 1, t_hov, t_icon );
 		draw_side_button( ct_rect, current_side == 0, ct_hov, ct_icon );
 
-		constexpr float right_col_x[ 3 ] = { 108.0f, 216.0f, 324.0f };
+		constexpr float right_col_x[ 3 ] = { 108.0f, 226.0f, 344.0f };
 		constexpr float right_card_w = 108.0f; // CHANGED: rail layout (was 110)
 
 		const std::int16_t loadout_weapons[ 3 ][ 5 ] = {

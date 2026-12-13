@@ -148,13 +148,12 @@ namespace rendering {
 		// Keep it inside the module workspace instead of restoring the old
 		// vertical icon rail.
 		const auto row_y = this->m_y;
-		const auto row_h = std::max( 120.0f, this->m_h - 14.0f );
 		const auto strip_x = this->m_body_x + 14.0f;
-		const auto strip_y = row_y + 6.0f;
+		const auto strip_y = row_y + 4.0f;
 		static constexpr const char* actor_tabs[ ]{ "Enemies", "Allies", "Local" };
 		for ( int i = 0; i < 3; ++i )
 		{
-			const auto btn_x = strip_x + static_cast<float>( i ) * 92.0f;
+			const auto btn_x = strip_x + static_cast<float>( i ) * 94.0f;
 			const xui::rect hit{ btn_x, strip_y, 84.0f, 25.0f };
 			const bool hovered = input.in_rect( hit ) && !xui::ctx( ).overlay_blocking( );
 			if ( hovered && input.mouse_clicked )
@@ -179,7 +178,7 @@ namespace rendering {
 		const auto card_w = 252.0f;
 		const auto card_x = ( this->m_body_x + this->m_body_w ) - card_w - 14.0f; // CHANGED: rail layout
 		const auto card_y = content_top;
-		const auto card_h = std::max( 120.0f, row_y + row_h - content_top - 8.0f );
+		const auto card_h = std::max( 120.0f, ( this->m_body_y + this->m_body_h - 10.0f ) - content_top );
 
 		dl.rect_filled_blurred( card_x, card_y, card_w, card_h, xdraw::corner_radius{ 14.0f } );
 		dl.rect_filled( card_x, card_y, card_w, card_h, tokens::col_card, xdraw::corner_radius{ 14.0f } );

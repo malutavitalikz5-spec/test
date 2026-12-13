@@ -247,9 +247,9 @@ namespace rendering {
 		const auto& s = xui::ctx( ).style;
 		const auto& input = xui::ctx( ).input;
 
-		xui::layout::set_cursor( this->m_body_x - this->m_x, this->m_body_y - this->m_y );
+		xui::layout::set_cursor( this->m_body_x - this->m_x + 14.0f, this->m_body_y - this->m_y + 4.0f );
 
-		if ( !xui::begin_child( "##cfg_panel", this->m_body_w, this->m_body_h, false ) )
+		if ( !xui::begin_child( "##cfg_panel", this->m_body_w - 28.0f, this->m_body_h - 14.0f, false ) )
 		{
 			return;
 		}

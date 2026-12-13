@@ -13,10 +13,10 @@ namespace rendering {
 		// --- CHANGED: rail layout ---
 		const auto wx = this->m_body_x;
 		const auto wy = this->m_y;
-		const auto content_x = wx + tokens::gap;
+		const auto content_x = wx + 14.0f;
 
 		const auto body_y = this->m_body_y + 4.0f;
-		const auto content_w = this->m_body_w - tokens::gap * 2.0f;
+		const auto content_w = this->m_body_w - 28.0f;
 		const auto col_w = ( content_w - tokens::gap ) * 0.5f;
 		const auto right_x = content_x + col_w + tokens::gap;
 
