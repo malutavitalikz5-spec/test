@@ -53,6 +53,7 @@ namespace rendering::venom_menu {
         // Rail / content geometry.
         inline constexpr float k_rail_w = 236.0f;
         inline constexpr float k_rail_pad = 14.0f;
+        inline constexpr float k_content_pad = 14.0f; // shared inset: tabs, header and footer all align to this
         inline constexpr float k_brand_h = 92.0f;
         inline constexpr float k_nav_row_h = 38.0f;
         inline constexpr float k_nav_gap = 4.0f;

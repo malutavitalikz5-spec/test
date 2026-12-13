@@ -522,7 +522,7 @@ namespace rendering {
                         {
                                 nav_y += venom_menu::k_section_h * 0.55f;
                                 xdraw::push_font( rendering::g_fonts.gui_font[ rendering::fonts::size::petite ] );
-                                dl.text( wx + pad + 4.0f, nav_y, item.section, tokens::col_text_dim.alpha( static_cast< std::uint8_t >( 200.0f * fade ) ) );
+                                dl.text( wx + pad, nav_y, item.section, tokens::col_text_dim.alpha( static_cast< std::uint8_t >( 200.0f * fade ) ) );
                                 xdraw::pop_font( );
                                 nav_y += venom_menu::k_section_h * 0.62f;
                                 last_section = item.section;
@@ -720,7 +720,7 @@ namespace rendering {
 
                         // Search field lives in the header row, right aligned.
                         const float search_w = 280.0f;
-                        const float search_x = wx + ww - 20.0f - search_w;
+                        const float search_x = content_x + content_w - venom_menu::k_content_pad - search_w;
 
                         // Drag by the title row or the brand block, never by the search field.
                         auto& drag_input = xui::ctx( ).input;
@@ -751,19 +751,19 @@ namespace rendering {
                         if ( this->m_search_open )
                         {
                                 xdraw::push_font( rendering::g_fonts.gui_font_bold[ rendering::fonts::size::big ] );
-                                dl.text( content_x + 2.0f, title_y, "Search", tokens::col_text );
+                                dl.text( content_x + venom_menu::k_content_pad, title_y, "Search", tokens::col_text );
                                 xdraw::pop_font( );
                         }
                         else
                         {
                                 const char* page_title = this->m_tab == 0 ? "Legitbot" : this->m_tab == 1 ? ( this->m_visuals_world ? "World" : "Visuals" ) : this->m_tab == 2 ? "Loadout" : this->m_tab == 3 ? "Misc" : "Library";
                                 xdraw::push_font( rendering::g_fonts.gui_font[ rendering::fonts::size::petite ] );
-                                dl.text( content_x + 2.0f, title_y - 2.0f, "VENOM", tokens::col_text_dim );
+                                dl.text( content_x + venom_menu::k_content_pad, title_y - 2.0f, "VENOM", tokens::col_text_dim );
                                 xdraw::pop_font( );
                                 xdraw::push_font( rendering::g_fonts.gui_font_bold[ rendering::fonts::size::big ] );
-                                dl.text( content_x + 2.0f, title_y + 12.0f, page_title, tokens::col_text );
+                                dl.text( content_x + venom_menu::k_content_pad, title_y + 12.0f, page_title, tokens::col_text );
                                 xdraw::pop_font( );
-                                dl.rect_filled( content_x + 2.0f, title_y + 42.0f, 44.0f, 3.0f, tokens::col_accent, xdraw::corner_radius{ 1.5f } );
+                                dl.rect_filled( content_x + venom_menu::k_content_pad, title_y + 42.0f, 44.0f, 3.0f, tokens::col_accent, xdraw::corner_radius{ 1.5f } );
                         }
 
                         xui::layout::set_cursor( search_x - wx, title_y + 8.0f - wy );
@@ -860,13 +860,13 @@ namespace rendering {
                         }
 
                         // Footer strip.
-                        dl.line( content_x, footer_y, wx + ww - 20.0f, footer_y, xdraw::color{ 41, 53, 42, 255 }, 1.0f );
+                        dl.line( content_x + venom_menu::k_content_pad, footer_y, content_x + content_w - venom_menu::k_content_pad, footer_y, xdraw::color{ 41, 53, 42, 255 }, 1.0f );
                         xdraw::push_font( rendering::g_fonts.gui_font[ rendering::fonts::size::petite ] );
-                        dl.text( content_x, footer_y + 10.0f, "VENOM BUILD 2.0", tokens::col_text_dim );
+                        dl.text( content_x + venom_menu::k_content_pad, footer_y + 10.0f, "VENOM BUILD 2.0", tokens::col_text_dim );
                         const char* page_name = this->m_search_open ? "Search" : this->m_tab == 0 ? "Legitbot" : this->m_tab == 1 ? ( this->m_visuals_world ? "World" : "Visuals" ) : this->m_tab == 2 ? "Loadout" : this->m_tab == 3 ? "Misc" : "Library";
-                        dl.text( wx + ww - 20.0f - xdraw::measure_text( page_name ).first, footer_y + 10.0f, page_name, tokens::col_text_dim );
+                        dl.text( content_x + content_w - venom_menu::k_content_pad - xdraw::measure_text( page_name ).first, footer_y + 10.0f, page_name, tokens::col_text_dim );
                         xdraw::pop_font( );
-                        dl.circle_filled( content_x + xdraw::measure_text( "VENOM BUILD 2.0" ).first + 18.0f, footer_y + 15.5f, 3.0f, tokens::col_accent, 12 );
+                        dl.circle_filled( content_x + venom_menu::k_content_pad + xdraw::measure_text( "VENOM BUILD 2.0" ).first + 18.0f, footer_y + 15.5f, 3.0f, tokens::col_accent, 12 );
 
                         xui::end_window( );
                 }

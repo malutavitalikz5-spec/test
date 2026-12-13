@@ -18,6 +18,7 @@ namespace rendering {
 		const auto body_y = this->m_body_y + 4.0f;
 		const auto content_w = this->m_body_w - 28.0f;
 		const auto col_w = ( content_w - tokens::gap ) * 0.5f;
+		const auto col_h = this->m_body_h - 14.0f;
 		const auto right_x = content_x + col_w + tokens::gap;
 
 		const auto subtab = this->m_subtab;
@@ -101,7 +102,7 @@ namespace rendering {
 
 			xui::layout::set_cursor( content_x - wx, body_y - wy );
 
-			if ( xui::begin_child( "##esp_items", col_w ) )
+			if ( xui::begin_child( "##esp_items", col_w, col_h, true ) )
 			{
 				static int item_group{};
 				xui::combo( "group##item_sel", item_group, settings::esp::item::k_group_names, settings::esp::item::k_group_count );
@@ -156,7 +157,10 @@ namespace rendering {
 
 			xui::layout::set_cursor( right_x - wx, body_y - wy );
 
-			if ( xui::begin_child( "##esp_projectiles", col_w ) )
+			const auto stack_h = col_h - tokens::gap;
+					const auto proj_h = stack_h * 0.66f;
+
+					if ( xui::begin_child( "##esp_projectiles", col_w, proj_h, true ) )
 			{
 				static auto proj_group{ 0 };
 				xui::combo( "group##proj_sel", proj_group, settings::esp::projectile::k_group_names, settings::esp::projectile::k_group_count );
@@ -230,7 +234,9 @@ namespace rendering {
 				xui::end_child( );
 			}
 
-			if ( xui::begin_child( "##esp_other", col_w ) )
+			xui::layout::set_cursor( right_x - wx, body_y - wy + proj_h + tokens::gap );
+
+					if ( xui::begin_child( "##esp_other", col_w, stack_h - proj_h, true ) )
 			{
 				xui::checkbox( "bomb timer", other.bomb_timer );
 				xui::checkbox( "spectator list", other.spectator_list );
@@ -243,7 +249,7 @@ namespace rendering {
 		{
 			auto& scene = w.m_scene;
 
-			if ( xui::begin_child( "##world_scene_left", col_w ) )
+			if ( xui::begin_child( "##world_scene_left", col_w, col_h, true ) )
 			{
 				xui::checkbox( "skybox material", scene.skybox.custom_skybox );
 				if ( xui::begin_popup( "##skybox_popup", 220.0f ) )
@@ -346,7 +352,7 @@ namespace rendering {
 
 			xui::layout::set_cursor( right_x - wx, body_y - wy );
 
-			if ( xui::begin_child( "##world_scene_right", col_w ) )
+			if ( xui::begin_child( "##world_scene_right", col_w, col_h, true ) )
 			{
 				auto& trails = w.m_trails;
 				xui::checkbox( "movement trails", trails.enabled );
@@ -474,7 +480,7 @@ namespace rendering {
 		{
 			auto& weather = w.m_weather;
 
-			if ( xui::begin_child( "##world_weather", col_w ) )
+			if ( xui::begin_child( "##world_weather", content_w, col_h, true ) )
 			{
 				xui::checkbox( "weather", weather.enabled );
 				if ( xui::begin_popup( "##weather_popup", 220.0f ) )
