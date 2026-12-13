@@ -9,7 +9,25 @@
 
 namespace features::combat {
 
-	void legit::on_create_move( systems::input::usercmd* cmd )
+	// Aim/trigger are active only while their bound key is held (any key can be
+        // bound in the menu). No key assigned -> the checkbox value decides.
+        // Toggle/always bind modes keep their xui-maintained active state;
+        // hold_on additionally checks the physical key so aim cannot stick
+        // on if bind processing has not run this frame.
+        static bool bind_key_active( const xui::setting& setting )
+        {
+                if ( !setting.value )
+                {
+                        return false;
+                }
+                if ( setting.bind.key == 0 || setting.bind.mode != xui::bind_mode::hold_on )
+                {
+                        return setting.bind.key == 0 ? true : setting.bind.active;
+                }
+                return ( GetAsyncKeyState( setting.bind.key ) & 0x8000 ) != 0;
+        }
+
+        void legit::on_create_move( systems::input::usercmd* cmd )
 	{
 		if ( !settings::g_combat.m_legitbot.enabled.value )
 		{
@@ -116,7 +134,7 @@ namespace features::combat {
 			math::helpers::normalize_angles( detection_angles );
 		}
 
-		if ( config.aimbot.value )
+		if ( bind_key_active( config.aimbot ) )
 		{
 			this->m_target = this->find_target( shoot_position, detection_angles, config, local );
 			if ( this->m_target.has_target( ) )
@@ -148,7 +166,7 @@ namespace features::combat {
 			return;
 		}
 
-		if ( config.triggerbot.value )
+		if ( bind_key_active( config.triggerbot ) )
 		{
 			this->apply_triggerbot( cmd, shoot_position, view_angles, aim_punch, config, local );
 		}
