@@ -172,10 +172,10 @@ namespace xui {
 		xdraw::color child_bg{ 21, 27, 22, 240 };
 		xdraw::color child_border{ 41, 53, 42, 255 };
 
-		xdraw::color checkbox_bg{ 30, 30, 38, 220 };
-		xdraw::color checkbox_border{ 46, 46, 58, 180 };
+		xdraw::color checkbox_bg{ 27, 36, 28, 245 };
+		xdraw::color checkbox_border{ 41, 53, 42, 255 };
 		xdraw::color checkbox_mark{ 181, 255, 50, 255 };
-		xdraw::color checkbox_mark_icon{ 255, 255, 255, 255 };
+		xdraw::color checkbox_mark_icon{ 9, 11, 10, 255 };
 
 		xdraw::color slider_track{ 27, 36, 28, 255 };
 		xdraw::color slider_fill{ 181, 255, 50, 255 };
@@ -185,29 +185,29 @@ namespace xui {
 		xdraw::color button_hovered{ 139, 234, 36, 255 };
 		xdraw::color button_active{ 181, 255, 50, 255 };
 
-		xdraw::color keybind_bg{ 24, 24, 32, 230 };
-		xdraw::color keybind_border{ 42, 42, 56, 180 };
+		xdraw::color keybind_bg{ 27, 36, 28, 245 };
+		xdraw::color keybind_border{ 41, 53, 42, 255 };
 		xdraw::color keybind_waiting{ 181, 255, 50, 255 };
 
-		xdraw::color combo_bg{ 20, 20, 28, 230 };
-		xdraw::color combo_border{ 38, 38, 52, 180 };
+		xdraw::color combo_bg{ 27, 36, 28, 245 };
+		xdraw::color combo_border{ 41, 53, 42, 255 };
 		xdraw::color combo_arrow{ 128, 130, 152, 220 };
 		xdraw::color combo_hovered{ 30, 30, 42, 255 };
-		xdraw::color combo_popup_bg{ 18, 18, 24, 250 };
-		xdraw::color combo_popup_border{ 42, 42, 56, 220 };
-		xdraw::color combo_popup_item_hovered{ 28, 28, 38, 255 };
+		xdraw::color combo_popup_bg{ 16, 20, 17, 252 };
+		xdraw::color combo_popup_border{ 41, 53, 42, 255 };
+		xdraw::color combo_popup_item_hovered{ 27, 36, 28, 255 };
 		xdraw::color combo_popup_item_selected{ 181, 255, 50, 56 };
 
-		xdraw::color popup_bg{ 18, 18, 24, 250 };
-		xdraw::color popup_border{ 42, 42, 56, 220 };
+		xdraw::color popup_bg{ 16, 20, 17, 252 };
+		xdraw::color popup_border{ 41, 53, 42, 255 };
 
 		xdraw::color picker_bg{ 20, 20, 28, 230 };
 		xdraw::color picker_border{ 38, 38, 52, 180 };
 		xdraw::color picker_popup_bg{ 18, 18, 24, 250 };
 		xdraw::color picker_popup_border{ 42, 42, 56, 220 };
 
-		xdraw::color text_input_bg{ 20, 20, 28, 230 };
-		xdraw::color text_input_border{ 38, 38, 52, 180 };
+		xdraw::color text_input_bg{ 27, 36, 28, 245 };
+		xdraw::color text_input_border{ 41, 53, 42, 255 };
 
 		xdraw::color separator{ 41, 53, 42, 255 };
 
