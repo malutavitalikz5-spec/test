@@ -4511,30 +4511,25 @@ void draw_minimal_slider(
 		dl.rect_filled( button_rect.x, button_rect.y, button_rect.w, button_rect.h, bg, xdraw::corner_radius{ r } );
 		dl.rect( button_rect.x, button_rect.y, button_rect.w, button_rect.h, border, xdraw::corner_radius{ r } );
 
-		std::string_view display_text{ "none" };
 		std::string local_display;
+		auto selected_count{ 0 };
 
-		if ( auto popup = dynamic_cast< multicombo_overlay* >( overlays::find( id ) ) )
+		for ( int i = 0; i < count; ++i )
 		{
-			display_text = popup->get_display_text( );
-		}
-		else
-		{
-			for ( int i = 0; i < count; ++i )
+			if ( selected[ i ] )
 			{
-				if ( selected[ i ] )
+				++selected_count;
+
+				if ( !local_display.empty( ) )
 				{
-					if ( !local_display.empty( ) )
-					{
-						local_display += ", ";
-					}
-
-					local_display += items[ i ];
+					local_display += ", ";
 				}
-			}
 
-			display_text = local_display.empty( ) ? std::string_view{ "none" } : std::string_view{ local_display };
+				local_display += items[ i ];
+			}
 		}
+
+		const std::string_view display_text{ selected_count == count ? std::string_view{ "all" } : ( local_display.empty( ) ? std::string_view{ "none" } : std::string_view{ local_display } ) };
 
 		constexpr auto arrow_size{ 6.0f };
 		const auto arrow_pad = s.frame_pad_x + 4.0f + arrow_size + 8.0f;

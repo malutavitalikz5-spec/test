@@ -395,6 +395,18 @@ namespace features::combat {
 		best.fov = 999.0f;
 		best.damage = -1.0f;
 
+		const auto group_enabled = [ &config ]( int g )
+		{
+			auto any_selected{ false };
+			for ( const auto v : config.hitbox_groups.values )
+			{
+				any_selected = any_selected || v;
+			}
+			// An entirely empty selection (e.g. zeroed by a stale config)
+			// must not silently disable the aimbot: fall back to all groups.
+			return !any_selected || config.hitbox_groups.values[ g ];
+		};
+
 		// Scan the model's real hitbox set rather than a short list of guessed
 		// bone centers, and keep only the hitboxes attached to a bone that is
 		// ticked in the menu's hitbox groups.
@@ -407,7 +419,7 @@ namespace features::combat {
 
 			const auto requested_bone = settings::combat::legitbot::hitbox_group_index( hb.bone );
 			// only hitboxes whose bone is ticked in the "hitboxes" list may be aimed at
-			if ( requested_bone < 0 || !config.hitbox_groups.values[ requested_bone ] )
+			if ( requested_bone < 0 || !group_enabled( requested_bone ) )
 			{
 				continue;
 			}
@@ -494,7 +506,7 @@ namespace features::combat {
 				// it the actual first-hit group must be selected (no silent head-only).
 				const auto in_upper_chain = []( int g ) { return g >= 0 && g <= 2; };
 				if ( actual_bone < 0 ||
-					( !config.hitbox_groups.values[ actual_bone ] &&
+					( !group_enabled( actual_bone ) &&
 					  !( in_upper_chain( requested_bone ) && in_upper_chain( actual_bone ) ) ) )
 				{
 					continue;
